@@ -11,7 +11,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="17186c0c-2349-470e-8f10-7d5978183e60" name="Changes" comment="" />
+    <list default="true" id="17186c0c-2349-470e-8f10-7d5978183e60" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Saved/Logs/NassauGoneWild.log" beforeDir="false" afterPath="$PROJECT_DIR$/Saved/Logs/NassauGoneWild.log" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -134,7 +136,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1756745725865</updated>
-      <workItem from="1756745735600" duration="462000" />
+      <workItem from="1756745735600" duration="768000" />
     </task>
     <servers />
   </component>
