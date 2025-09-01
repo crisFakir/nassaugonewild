@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <None Include="..\..\NassauGoneWild.uproject" />
+    <Filter Include="Source">
+      <UniqueIdentifier>{F31BBDD1-B3E8-3BCC-9652-680E16935819}</UniqueIdentifier>
+    </Filter>
+    <None Include="..\..\Source\NassauGoneWild.Target.cs">
+      <Filter>Source</Filter>
+    </None>
+    <None Include="..\..\Source\NassauGoneWildEditor.Target.cs">
+      <Filter>Source</Filter>
+    </None>
+    <Filter Include="Config">
+      <UniqueIdentifier>{FA535FFB-25E1-3D20-B416-52F9BE21E06E}</UniqueIdentifier>
+    </Filter>
+    <None Include="..\..\Config\DefaultEditor.ini">
+      <Filter>Config</Filter>
+    </None>
+    <None Include="..\..\Config\DefaultEditorPerProjectUserSettings.ini">
+      <Filter>Config</Filter>
+    </None>
+    <None Include="..\..\Config\DefaultEngine.ini">
+      <Filter>Config</Filter>
+    </None>
+    <None Include="..\..\Config\DefaultGame.ini">
+      <Filter>Config</Filter>
+    </None>
+    <None Include="..\..\Config\DefaultInput.ini">
+      <Filter>Config</Filter>
+    </None>
+    <Filter Include="Source\NassauGoneWild">
+      <UniqueIdentifier>{3D2A2A8C-2294-3D72-AC84-9905024BB8B9}</UniqueIdentifier>
+    </Filter>
+    <None Include="..\..\Source\NassauGoneWild\NassauGoneWild.Build.cs">
+      <Filter>Source\NassauGoneWild</Filter>
+    </None>
+    <ClCompile Include="..\..\Source\NassauGoneWild\NassauGoneWild.cpp">
+      <Filter>Source\NassauGoneWild</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\NassauGoneWild.h">
+      <Filter>Source\NassauGoneWild</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\NassauGoneWildCharacter.cpp">
+      <Filter>Source\NassauGoneWild</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\NassauGoneWildCharacter.h">
+      <Filter>Source\NassauGoneWild</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\NassauGoneWildGameMode.cpp">
+      <Filter>Source\NassauGoneWild</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\NassauGoneWildGameMode.h">
+      <Filter>Source\NassauGoneWild</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\NassauGoneWildPlayerController.cpp">
+      <Filter>Source\NassauGoneWild</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\NassauGoneWildPlayerController.h">
+      <Filter>Source\NassauGoneWild</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_Combat">
+      <UniqueIdentifier>{886423DB-10E8-381A-A1D2-9059EC38A686}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\CombatCharacter.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\CombatCharacter.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\CombatGameMode.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\CombatGameMode.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\CombatPlayerController.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\CombatPlayerController.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_Combat\AI">
+      <UniqueIdentifier>{D82DA4F0-1767-3DE2-9E44-A810F2BF4EE8}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\CombatAIController.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\CombatAIController.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\CombatEnemy.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\CombatEnemy.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\CombatEnemySpawner.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\CombatEnemySpawner.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\CombatStateTreeUtility.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\CombatStateTreeUtility.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\EnvQueryContext_Player.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\AI\EnvQueryContext_Player.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\AI</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_Combat\Animation">
+      <UniqueIdentifier>{53F0826F-57A3-36CC-8E95-4A03C1ADD0F1}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Animation\AnimNotify_CheckChargedAttack.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Animation</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Animation\AnimNotify_CheckChargedAttack.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Animation</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Animation\AnimNotify_CheckCombo.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Animation</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Animation\AnimNotify_CheckCombo.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Animation</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Animation\AnimNotify_DoAttackTrace.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Animation</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Animation\AnimNotify_DoAttackTrace.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Animation</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_Combat\Gameplay">
+      <UniqueIdentifier>{5AAD76A5-74EA-3109-BECB-FB57BE054354}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatActivationVolume.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatActivationVolume.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatCheckpointVolume.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatCheckpointVolume.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatDamageableBox.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatDamageableBox.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatDummy.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatDummy.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatLavaFloor.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Gameplay\CombatLavaFloor.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Gameplay</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_Combat\Interfaces">
+      <UniqueIdentifier>{09C0AA6F-D51E-3656-B812-45A18646C5C7}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Interfaces\CombatActivatable.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Interfaces</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Interfaces\CombatActivatable.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Interfaces</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Interfaces\CombatAttacker.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Interfaces</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Interfaces\CombatAttacker.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Interfaces</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\Interfaces\CombatDamageable.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Interfaces</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\Interfaces\CombatDamageable.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\Interfaces</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_Combat\UI">
+      <UniqueIdentifier>{0BC6DC9B-C8FD-36A8-A297-D8D754E91D70}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Combat\UI\CombatLifeBar.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Combat\UI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Combat\UI\CombatLifeBar.h">
+      <Filter>Source\NassauGoneWild\Variant_Combat\UI</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_Platforming">
+      <UniqueIdentifier>{6AB788E1-3E4B-33FD-ADF2-35D19468399B}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Platforming\PlatformingCharacter.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Platforming</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Platforming\PlatformingCharacter.h">
+      <Filter>Source\NassauGoneWild\Variant_Platforming</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Platforming\PlatformingGameMode.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Platforming</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Platforming\PlatformingGameMode.h">
+      <Filter>Source\NassauGoneWild\Variant_Platforming</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Platforming\PlatformingPlayerController.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Platforming</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Platforming\PlatformingPlayerController.h">
+      <Filter>Source\NassauGoneWild\Variant_Platforming</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_Platforming\Animation">
+      <UniqueIdentifier>{FE428ED4-4922-3EA2-A700-2A54E0DEF1F6}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_Platforming\Animation\AnimNotify_EndDash.cpp">
+      <Filter>Source\NassauGoneWild\Variant_Platforming\Animation</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_Platforming\Animation\AnimNotify_EndDash.h">
+      <Filter>Source\NassauGoneWild\Variant_Platforming\Animation</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_SideScrolling">
+      <UniqueIdentifier>{B7B3221B-3EC8-335E-A82C-7F3F56B4DDF7}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\SideScrollingCameraManager.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\SideScrollingCameraManager.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\SideScrollingCharacter.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\SideScrollingCharacter.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\SideScrollingGameMode.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\SideScrollingGameMode.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\SideScrollingPlayerController.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\SideScrollingPlayerController.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_SideScrolling\AI">
+      <UniqueIdentifier>{175AEC16-7EF3-30DD-B6D6-08F0AECD6834}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\AI\SideScrollingAIController.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\AI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\AI\SideScrollingAIController.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\AI</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\AI\SideScrollingNPC.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\AI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\AI\SideScrollingNPC.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\AI</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\AI\SideScrollingStateTreeUtility.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\AI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\AI\SideScrollingStateTreeUtility.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\AI</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_SideScrolling\Gameplay">
+      <UniqueIdentifier>{CD015F08-A25A-3D1D-A9C7-0A1451865F48}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Gameplay\SideScrollingJumpPad.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Gameplay\SideScrollingJumpPad.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Gameplay</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Gameplay\SideScrollingMovingPlatform.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Gameplay\SideScrollingMovingPlatform.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Gameplay</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Gameplay\SideScrollingPickup.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Gameplay\SideScrollingPickup.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Gameplay</Filter>
+    </ClInclude>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Gameplay\SideScrollingSoftPlatform.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Gameplay</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Gameplay\SideScrollingSoftPlatform.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Gameplay</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_SideScrolling\Interfaces">
+      <UniqueIdentifier>{2C316C8B-14C7-3E06-9D95-F5246382860F}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Interfaces\SideScrollingInteractable.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Interfaces</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\Interfaces\SideScrollingInteractable.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\Interfaces</Filter>
+    </ClInclude>
+    <Filter Include="Source\NassauGoneWild\Variant_SideScrolling\UI">
+      <UniqueIdentifier>{AF165FEB-F416-3B68-9409-4EA574EC2C39}</UniqueIdentifier>
+    </Filter>
+    <ClCompile Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\UI\SideScrollingUI.cpp">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\UI</Filter>
+    </ClCompile>
+    <ClInclude Include="..\..\Source\NassauGoneWild\Variant_SideScrolling\UI\SideScrollingUI.h">
+      <Filter>Source\NassauGoneWild\Variant_SideScrolling\UI</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
