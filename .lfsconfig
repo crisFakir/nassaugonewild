@@ -1,0 +1,13 @@
+[lfs]
+	fetchrecent = true
+	fetchrecentalways = true
+	fetchrecentrefsdays = 7
+	fetchrecentcommitsdays = 1
+	pruneoffsetdays = 3
+	
+[lfs "transfer"]
+	maxretries = 3
+	
+[lfs "customtransfer.lfs-folder"]
+	path = lfs-folderstore
+	args = -x -p

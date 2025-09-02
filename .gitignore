@@ -73,3 +73,72 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# Additional Unreal Engine directories
+Packages/*
+*.VC.VC.opendb
+*.VC.db
+
+# Rider
+.idea/*
+*.sln.iml
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Mac
+.DS_Store
+*.DS_Store
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# Logs
+*.log
+
+# Crash reports
+CrashReportClient/*
+
+# Automation
+AutomationTool/*
+
+# Local user settings
+UserSettings/*
+
+# Cooked data - never commit cooked content
+Cooked/*
+
+# Temp files
+Temp/*
+*.tmp
+
+# Documentation generated files
+Documentation/html/*
+
+# Backup files
+*.backup
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+
+# Nassau Gone Wild specific ignores
+# Add any project-specific ignores below this line

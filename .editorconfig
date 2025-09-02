@@ -1,0 +1,68 @@
+# EditorConfig para Nassau Gone Wild
+# https://editorconfig.org
+
+# Configuração raiz
+root = true
+
+# Configurações gerais
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = tab
+indent_size = 4
+
+# Ficheiros Markdown
+[*.md]
+trim_trailing_whitespace = false
+indent_style = space
+indent_size = 2
+
+# Ficheiros YAML
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# Ficheiros JSON
+[*.json]
+indent_style = space
+indent_size = 2
+
+# Ficheiros C++ (Unreal Engine standard)
+[*.{cpp,h,hpp}]
+indent_style = tab
+indent_size = 4
+continuation_indent_size = 4
+
+# Ficheiros C# (para ferramentas)
+[*.cs]
+indent_style = tab
+indent_size = 4
+
+# Ficheiros Blueprint (texto)
+[*.{uasset,umap}]
+# Ficheiros binários - não editar
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset
+
+# Scripts Shell
+[*.sh]
+end_of_line = lf
+indent_style = space
+indent_size = 2
+
+# Scripts Batch
+[*.{bat,cmd}]
+end_of_line = crlf
+indent_style = space
+indent_size = 2
+
+# Ficheiros INI (Unreal Config)
+[*.ini]
+indent_style = tab
+indent_size = 4
