@@ -1,21 +1,44 @@
-MIT License
+Licença Proprietária - Todos os Direitos Reservados
 
 Copyright (c) 2025 Cristiano Paiva Martins
+Projeto de Estágio - ISEP (Instituto Superior de Engenharia do Porto)
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+AVISO DE PROPRIEDADE INTELECTUAL:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Todo o código fonte, documentação, assets, conceitos de design e implementações contidos neste repositório são propriedade exclusiva de Cristiano Paiva Martins e estão protegidos por leis de direitos autorais e propriedade intelectual.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+RESTRIÇÕES:
+
+1. Este software e documentação associada NÃO podem ser:
+   - Copiados, modificados ou distribuídos sem autorização expressa por escrito
+   - Utilizados para fins comerciais
+   - Incorporados em outros projetos
+   - Redistribuídos sob qualquer forma
+
+2. EXCEÇÕES:
+   - Visualização e análise para fins de avaliação académica pelo corpo docente do ISEP
+   - Uso interno para avaliação do projeto de estágio
+   - Referências académicas com devida citação
+
+3. USO ACADÉMICO:
+   Este projeto foi desenvolvido como requisito parcial para conclusão do estágio curricular
+   em Engenharia Informática no ISEP. O acesso é concedido exclusivamente para:
+   - Avaliação pelo orientador e júri académico
+   - Arquivo institucional do ISEP
+   - Demonstração em contexto académico com autorização prévia
+
+4. FUTURA COMERCIALIZAÇÃO:
+   O autor reserva-se o direito de desenvolver comercialmente este projeto após a conclusão
+   do período académico, podendo alterar a licença conforme necessário.
+
+5. ISENÇÃO DE GARANTIA:
+   Este software é fornecido "como está", sem garantias de qualquer tipo, expressas ou
+   implícitas. O autor não será responsável por quaisquer danos decorrentes do uso deste software.
+
+Para permissões adicionais ou questões sobre licenciamento, contactar:
+[Seu email]
+
+Data de Início do Projeto: Janeiro 2025
+Instituição: Instituto Superior de Engenharia do Porto (ISEP)
+Curso: Engenharia Informática
+Tipo: Projeto de Estágio Curricular
