@@ -33,8 +33,8 @@
 *.idb
 *.ilk
 
-# Ficheiros Python compilados (cv2.pyd de 67MB)
-**/cv2.pyd
+# Ficheiros Python compilados grandes (apenas >100MB)
+# cv2.pyd (67MB) mantido - está dentro do limite de 100MB
 
 # Ficheiros de projeto Visual Studio grandes
 **/UE5.vcxproj

@@ -19,7 +19,7 @@ Este `.gitignore` foi criado para ser **conservador** e **seguro**. Após testar
 - `DerivedDataCache/` - Cache (regenerado automaticamente)
 - `.vs/` - Ficheiros temporários do Visual Studio
 - `*.pch` - Precompiled headers (incluindo o de 3GB)
-- `cv2.pyd` - Ficheiro Python de 67MB
+- Ficheiros Python >100MB (cv2.pyd de 67MB é mantido)
 - `UE5.vcxproj*` - Ficheiros de projeto VS grandes
 
 ## 🧪 Como testar se está a funcionar:
@@ -47,10 +47,8 @@ Se encontraste warnings de segurança ao clonar, podem estar relacionados com:
    - São necessários para o funcionamento
    - Podes verificar com antivírus se necessário
 
-3. **Ficheiros Python**: O `cv2.pyd` agora é ignorado, mas se já estava no repo:
-   ```bash
-   git rm --cached NassauGoneWild/Intermediate/PipInstall/Lib/site-packages/cv2/cv2.pyd
-   ```
+3. **Ficheiros Python**: O `cv2.pyd` (67MB) é mantido no repo por ser <100MB
+   - Apenas ficheiros Python >100MB são excluídos
 
 ## 🔄 Se precisares de ajustar:
 
@@ -70,7 +68,7 @@ git check-ignore caminho/para/ficheiro
 
 ## 📊 Estatísticas Atuais:
 Após aplicar este `.gitignore`:
-- Ficheiros grandes excluídos: ~70MB+ (cv2.pyd, .pch, etc.)
+- Ficheiros grandes excluídos: .pch (3GB+), outros temporários (cv2.pyd mantido por ser <100MB)
 - Pastas temporárias ignoradas: Logs, Crashes, DerivedDataCache
 - Funcionalidade mantida: 100% (testado com clone bem-sucedido)
 
