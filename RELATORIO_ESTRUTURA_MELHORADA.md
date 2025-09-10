@@ -343,6 +343,34 @@ Legenda: ██ = Tarefa em execução | S = Semana do mês
 
 ### 3.4 PROOF OF CONCEPT - Implementação Mínima ✅
 
+#### 3.4.0 Estratégia de Assets e Recursos Visuais
+
+**Filosofia: "Focus on Mechanics, Not Modeling"**
+
+Dado o tempo limitado e o foco em demonstrar mecânicas de gameplay inovadoras, a estratégia de assets segue uma abordagem pragmática:
+
+**FAB Marketplace como Fonte Principal:**
+- **Ambientes**: Tropical Islands Pack, Caribbean Architecture
+- **Personagens**: MetaHumans para NPCs, Character packs piratas
+- **Props**: Weapons Medieval Pack, Pirate Props Collection
+- **Navios**: Sailing Ships Pack com customizações
+- **Animações**: Motion Matching samples, Combat animations
+
+**Justificação Técnica:**
+- Permite focar 100% do tempo em programação e game design
+- Assets profissionais garantem visual polido na demo
+- Compatibilidade garantida com UE 5.6
+- Licenças permitem uso em projetos académicos
+- Possibilidade de substituir por assets originais no futuro
+
+**Customização Mínima:**
+- Ajustes de materiais para coerência visual
+- Retexturing básico quando necessário
+- Uso das Modeling Tools do UE5 para props simples
+- Combinação criativa de assets para originalidade
+
+Esta abordagem é standard na indústria para protótipos e permite demonstrar o potencial do jogo sem o overhead de produção de arte original.
+
 #### 3.4.1 MVP (Minimum Viable Product)
 
 **Funcionalidades Core para Demo**:
@@ -463,9 +491,14 @@ Game Engine:
   - Rider for Unreal
 
 Languages:
-  - C++ (70% - Core Systems)
-  - Blueprint (25% - Rapid Prototyping)
-  - Python (5% - Tools & Automation)
+  - C++ (50% - Core Systems, Performance Critical)
+  - Blueprint (50% - UI, Prototyping, Visual Logic)
+
+Assets & Resources:
+  - FAB Marketplace (Epic Games)
+  - Quixel Megascans (Ambientes realistas)
+  - Community Assets (Personagens, Props, Weapons)
+  - Unreal Engine Modeling Tools (Ajustes básicos)
 
 Graphics:
   - Lumen (Global Illumination)

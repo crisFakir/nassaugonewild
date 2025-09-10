@@ -48,6 +48,9 @@ A decisão de utilizar uma combinação equilibrada de C++ e Blueprints represen
 - **C++ (50%)**: Utilizado para sistemas críticos de performance como Character Controller, física, gestão de dados e serialização
 - **Blueprints (50%)**: Aplicados em UI, prototipagem rápida, behavior trees de IA e efeitos visuais
 
+**Estratégia de Assets - FAB Marketplace:**
+Reconhecendo as limitações temporais e o foco em mecânicas de gameplay, adota-se uma estratégia inteligente de utilização de assets profissionais do FAB Marketplace (Epic Games). Esta abordagem, standard na indústria para protótipos, permite concentrar recursos no desenvolvimento de sistemas e mecânicas inovadoras, garantindo simultaneamente uma apresentação visual polida através de assets de alta qualidade para ambientes, personagens, props e animações
+
 **Arquitetura Modular:**
 Adoção de uma arquitetura modular que separa claramente as responsabilidades em camadas:
 - Core Layer: Sistemas fundamentais do jogo
