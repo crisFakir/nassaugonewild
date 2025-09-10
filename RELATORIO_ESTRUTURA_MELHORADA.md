@@ -262,22 +262,73 @@ NassauGoneWild/
        1.4.2 Apresentação
 ```
 
-#### 3.3.2 Cronograma Gantt
+#### 3.3.2 Cronograma Gantt Detalhado (15 Março - 31 Julho 2024)
 
 ```
-Tarefa                    | Jan | Fev | Mar | Abr | Mai |
---------------------------|-----|-----|-----|-----|-----|
-Análise e Documentação    | ███ |     |     |     |     |
-Character Controller      |     | ███ |     |     |     |
-Sistema Movimento         |     | ███ |     |     |     |
-Sistema Stamina          |     |     | ██  |     |     |
-UI Básica                |     |     | ██  |     |     |
-Mini-game Cozinha        |     |     |  ██ |     |     |
-Pet System               |     |     |   █ |     |     |
-Proof of Concept         |     |     |     | ██  |     |
-Testes e Polimento       |     |     |     |  ██ |     |
-Relatório Final          |     |     |     |     | ███ |
-Apresentação             |     |     |     |     |  ██ |
+FASE/Tarefa                     | MARÇO      | ABRIL      | MAIO       | JUNHO      | JULHO      |
+                                | S3 S4      | S1 S2 S3 S4| S1 S2 S3 S4| S1 S2 S3 S4| S1 S2 S3 S4|
+--------------------------------|------------|------------|------------|------------|------------|
+FASE 1: FUNDAÇÃO (15-31 Mar)   |            |            |            |            |            |
+├─ Análise de Mercado           | ██         |            |            |            |            |
+├─ Documentação Técnica         | ██         |            |            |            |            |
+├─ Setup UE 5.6 + Git          | ██         |            |            |            |            |
+└─ Estrutura Base do Projeto    |  ██        |            |            |            |            |
+                                |            |            |            |            |            |
+FASE 2: CORE SYSTEMS (1-30 Abr)|            |            |            |            |            |
+├─ Character Controller (C++)   |            | ████       |            |            |            |
+├─ Sistema Movimento Avançado   |            |   ████     |            |            |            |
+├─ Sistema de Stamina/Saúde     |            |     ██     |            |            |            |
+├─ UI/HUD Básico (Blueprint)    |            |      ████  |            |            |            |
+└─ Input System Enhanced        |            |        ██  |            |            |            |
+                                |            |            |            |            |            |
+FASE 3: GAMEPLAY (1-31 Mai)    |            |            |            |            |            |
+├─ Sistema Inventário (50/50)   |            |            | ████       |            |            |
+├─ Sistema Crafting + UI        |            |            |   ████     |            |            |
+├─ Save/Load System (C++)       |            |            |     ██     |            |            |
+├─ Menu Principal (Blueprint)   |            |            |      ██    |            |            |
+└─ Items/Consumíveis (2 cada)   |            |            |        ██  |            |            |
+                                |            |            |            |            |            |
+FASE 4: FEATURES (1-30 Jun)    |            |            |            |            |            |
+├─ Combate Básico Melee         |            |            |            | ████       |            |
+├─ Sistema de Pets (1 exemplo)  |            |            |            |   ████     |            |
+├─ Mini-game Cozinha            |            |            |            |     ██     |            |
+├─ NPCs Básicos (Blueprint)     |            |            |            |      ████  |            |
+└─ Loja Simples + Economia      |            |            |            |        ██  |            |
+                                |            |            |            |            |            |
+FASE 5: POLISH (1-31 Jul)       |            |            |            |            |            |
+├─ Integração e Debugging       |            |            |            |            | ████       |
+├─ Testes de Performance        |            |            |            |            |   ██       |
+├─ Build Demo Jogável           |            |            |            |            |    ██      |
+├─ Documentação Final           |            |            |            |            |     ████   |
+└─ Preparação Apresentação      |            |            |            |            |        ████|
+
+Legenda: ██ = Tarefa em execução | S = Semana do mês
+```
+
+##### Distribuição de Tecnologias (50% C++ / 50% Blueprint)
+
+| Sistema | C++ | Blueprint | Justificação |
+|---------|-----|-----------|--------------|
+| Character Controller | ✅ | | Performance crítica |
+| Sistema de Movimento | ✅ | | Física complexa |
+| Inventário Backend | ✅ | | Gestão de dados |
+| Save/Load | ✅ | | Serialização |
+| UI/HUD | | ✅ | Iteração rápida |
+| Menu Principal | | ✅ | Visual design |
+| NPCs | | ✅ | Behavior Trees |
+| Mini-games | | ✅ | Prototipagem |
+| Efeitos Visuais | | ✅ | Partículas/Materials |
+| Sistema de Crafting | ✅ | ✅ | Backend C++, UI BP |
+
+##### Milestones e Entregáveis
+
+| Data | Milestone | Entregáveis | Status |
+|------|-----------|-------------|--------|
+| 31 Mar | Fundação Completa | Projeto configurado, documentação base | ✅ |
+| 30 Abr | Core Systems | Character funcional, movimento, UI | 🔄 |
+| 31 Mai | Gameplay Loop | Inventário, crafting, save/load | ⏳ |
+| 30 Jun | Features Demo | Combate, pets, mini-game, NPCs | ⏳ |
+| 31 Jul | Release Final | Build jogável, documentação, apresentação | ⏳ |
 ```
 
 #### 3.3.3 Matriz de Riscos
