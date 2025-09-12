@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NassauGoneWildModuleRules")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Development")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8c83c132aca8f71fd5acf05a96403569388463ae")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c962b5d9faf94d6ebfc88936dd3bd188ff884c18")]
 [assembly: System.Reflection.AssemblyProductAttribute("NassauGoneWildModuleRules")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NassauGoneWildModuleRules")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -96,37 +96,38 @@ O desenvolvimento do projeto Nassau Gone Wild segue um cronograma estruturado de
 #### Cronograma Detalhado por Fases
 
 **FASE 1: FUNDAÇÃO (15-31 Março)**
-- Semana 1-2: Análise de mercado, estudo de jogos relacionados, definição de requisitos
-- Semana 2: Setup do ambiente de desenvolvimento, configuração Git/GitHub com LFS
-- Outputs: Documentação técnica, projeto UE 5.6 configurado, estrutura base
+- Semana 1-2: Análise de mercado e estudo de jogos relacionados + Definição de requisitos + Documentação Técnica e diagramas (Sistemas de Jogo + Diagramas de Use Case + Classes + Sequência + ER)
+- Semana 2: Setup do ambiente de desenvolvimento (UE 5.6, Rider, Visual Studio, gitkraken) + Configuração Git/GitHub com LFS
+- Milestone: Fundação Completa - Projeto configurado, Documentação Técnica e Estrutura base - 31 de Março
 
 **FASE 2: CORE SYSTEMS (1-30 Abril)**
 - Semanas 3-4: Desenvolvimento do Character Controller em C++
 - Semanas 5-6: Sistema de movimento avançado (sprint, salto, natação)
 - Semana 7: Sistema de stamina e saúde com regeneração
-- Semana 8: UI/HUD básico em Blueprints, Input System Enhanced
-- Outputs: Personagem jogável com movimento fluido e feedback visual
+- Semana 8: UI/HUD básico em Blueprints, Sistema de inputs melhorado
+- Milestone: Sistemas Core - Personagem jogável e funcional, Movimento fluido e UI base - 30 de Abril
 
 **FASE 3: GAMEPLAY SYSTEMS (1-31 Maio)**
 - Semanas 9-10: Sistema de inventário (backend C++, UI Blueprint)
 - Semanas 11-12: Sistema de crafting com receitas e UI interativa
 - Semana 13: Save/Load system com serialização eficiente
 - Semana 14: Menu principal e sistema de pausa
-- Outputs: Loop de gameplay funcional com persistência
+- Milestone: Loop de Gameplay Funcional - Inventário, Crafting, Save/Load - 31 de Maio
 
 **FASE 4: FEATURES AVANÇADAS (1-30 Junho)**
 - Semanas 15-16: Combate básico melee com animações
 - Semana 17: Sistema de pets com IA simples
 - Semana 18: Mini-game de cozinha demonstrativo
 - Semanas 19-20: NPCs básicos e sistema de loja
-- Outputs: Demo com todas as features principais
+- Milestone: Demo com Features Principais - Combate, Economia, Pets, Mini-jogo, NPC's - 30 de Junho
 
 **FASE 5: POLISH & ENTREGA (1-31 Julho)**
 - Semanas 21-22: Integração final e debugging intensivo
 - Semana 23: Testes de performance e otimização
 - Semana 24: Build final e documentação
 - Semana 25: Preparação da apresentação
-- Outputs: Build jogável, relatório completo, apresentação
+- Milestone: Release Final - Build jogável, Documentação, Apresentação - 31 de Julho
+
 
 #### Gestão de Riscos e Contingências
 
