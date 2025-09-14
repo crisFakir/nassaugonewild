@@ -262,22 +262,73 @@ NassauGoneWild/
        1.4.2 Apresentação
 ```
 
-#### 3.3.2 Cronograma Gantt
+#### 3.3.2 Cronograma Gantt Detalhado (15 Março - 31 Julho 2024)
 
 ```
-Tarefa                    | Jan | Fev | Mar | Abr | Mai |
---------------------------|-----|-----|-----|-----|-----|
-Análise e Documentação    | ███ |     |     |     |     |
-Character Controller      |     | ███ |     |     |     |
-Sistema Movimento         |     | ███ |     |     |     |
-Sistema Stamina          |     |     | ██  |     |     |
-UI Básica                |     |     | ██  |     |     |
-Mini-game Cozinha        |     |     |  ██ |     |     |
-Pet System               |     |     |   █ |     |     |
-Proof of Concept         |     |     |     | ██  |     |
-Testes e Polimento       |     |     |     |  ██ |     |
-Relatório Final          |     |     |     |     | ███ |
-Apresentação             |     |     |     |     |  ██ |
+FASE/Tarefa                     | MARÇO      | ABRIL      | MAIO       | JUNHO      | JULHO      |
+                                | S3 S4      | S1 S2 S3 S4| S1 S2 S3 S4| S1 S2 S3 S4| S1 S2 S3 S4|
+--------------------------------|------------|------------|------------|------------|------------|
+FASE 1: FUNDAÇÃO (15-31 Mar)   |            |            |            |            |            |
+├─ Análise de Mercado           | ██         |            |            |            |            |
+├─ Documentação Técnica         | ██         |            |            |            |            |
+├─ Setup UE 5.6 + Git          | ██         |            |            |            |            |
+└─ Estrutura Base do Projeto    |  ██        |            |            |            |            |
+                                |            |            |            |            |            |
+FASE 2: CORE SYSTEMS (1-30 Abr)|            |            |            |            |            |
+├─ Character Controller (C++)   |            | ████       |            |            |            |
+├─ Sistema Movimento Avançado   |            |   ████     |            |            |            |
+├─ Sistema de Stamina/Saúde     |            |     ██     |            |            |            |
+├─ UI/HUD Básico (Blueprint)    |            |      ████  |            |            |            |
+└─ Input System Enhanced        |            |        ██  |            |            |            |
+                                |            |            |            |            |            |
+FASE 3: GAMEPLAY (1-31 Mai)    |            |            |            |            |            |
+├─ Sistema Inventário (50/50)   |            |            | ████       |            |            |
+├─ Sistema Crafting + UI        |            |            |   ████     |            |            |
+├─ Save/Load System (C++)       |            |            |     ██     |            |            |
+├─ Menu Principal (Blueprint)   |            |            |      ██    |            |            |
+└─ Items/Consumíveis (2 cada)   |            |            |        ██  |            |            |
+                                |            |            |            |            |            |
+FASE 4: FEATURES (1-30 Jun)    |            |            |            |            |            |
+├─ Combate Básico Melee         |            |            |            | ████       |            |
+├─ Sistema de Pets (1 exemplo)  |            |            |            |   ████     |            |
+├─ Mini-game Cozinha            |            |            |            |     ██     |            |
+├─ NPCs Básicos (Blueprint)     |            |            |            |      ████  |            |
+└─ Loja Simples + Economia      |            |            |            |        ██  |            |
+                                |            |            |            |            |            |
+FASE 5: POLISH (1-31 Jul)       |            |            |            |            |            |
+├─ Integração e Debugging       |            |            |            |            | ████       |
+├─ Testes de Performance        |            |            |            |            |   ██       |
+├─ Build Demo Jogável           |            |            |            |            |    ██      |
+├─ Documentação Final           |            |            |            |            |     ████   |
+└─ Preparação Apresentação      |            |            |            |            |        ████|
+
+Legenda: ██ = Tarefa em execução | S = Semana do mês
+```
+
+##### Distribuição de Tecnologias (50% C++ / 50% Blueprint)
+
+| Sistema | C++ | Blueprint | Justificação |
+|---------|-----|-----------|--------------|
+| Character Controller | ✅ | | Performance crítica |
+| Sistema de Movimento | ✅ | | Física complexa |
+| Inventário Backend | ✅ | | Gestão de dados |
+| Save/Load | ✅ | | Serialização |
+| UI/HUD | | ✅ | Iteração rápida |
+| Menu Principal | | ✅ | Visual design |
+| NPCs | | ✅ | Behavior Trees |
+| Mini-games | | ✅ | Prototipagem |
+| Efeitos Visuais | | ✅ | Partículas/Materials |
+| Sistema de Crafting | ✅ | ✅ | Backend C++, UI BP |
+
+##### Milestones e Entregáveis
+
+| Data | Milestone | Entregáveis | Status |
+|------|-----------|-------------|--------|
+| 31 Mar | Fundação Completa | Projeto configurado, documentação base | ✅ |
+| 30 Abr | Core Systems | Character funcional, movimento, UI | 🔄 |
+| 31 Mai | Gameplay Loop | Inventário, crafting, save/load | ⏳ |
+| 30 Jun | Features Demo | Combate, pets, mini-game, NPCs | ⏳ |
+| 31 Jul | Release Final | Build jogável, documentação, apresentação | ⏳ |
 ```
 
 #### 3.3.3 Matriz de Riscos
@@ -291,6 +342,34 @@ Apresentação             |     |     |     |     |  ██ |
 | Corrupção de ficheiros | Baixa | Alto | Backups diários, Git LFS |
 
 ### 3.4 PROOF OF CONCEPT - Implementação Mínima ✅
+
+#### 3.4.0 Estratégia de Assets e Recursos Visuais
+
+**Filosofia: "Focus on Mechanics, Not Modeling"**
+
+Dado o tempo limitado e o foco em demonstrar mecânicas de gameplay inovadoras, a estratégia de assets segue uma abordagem pragmática:
+
+**FAB Marketplace como Fonte Principal:**
+- **Ambientes**: Tropical Islands Pack, Caribbean Architecture
+- **Personagens**: MetaHumans para NPCs, Character packs piratas
+- **Props**: Weapons Medieval Pack, Pirate Props Collection
+- **Navios**: Sailing Ships Pack com customizações
+- **Animações**: Motion Matching samples, Combat animations
+
+**Justificação Técnica:**
+- Permite focar 100% do tempo em programação e game design
+- Assets profissionais garantem visual polido na demo
+- Compatibilidade garantida com UE 5.6
+- Licenças permitem uso em projetos académicos
+- Possibilidade de substituir por assets originais no futuro
+
+**Customização Mínima:**
+- Ajustes de materiais para coerência visual
+- Retexturing básico quando necessário
+- Uso das Modeling Tools do UE5 para props simples
+- Combinação criativa de assets para originalidade
+
+Esta abordagem é standard na indústria para protótipos e permite demonstrar o potencial do jogo sem o overhead de produção de arte original.
 
 #### 3.4.1 MVP (Minimum Viable Product)
 
@@ -412,9 +491,14 @@ Game Engine:
   - Rider for Unreal
 
 Languages:
-  - C++ (70% - Core Systems)
-  - Blueprint (25% - Rapid Prototyping)
-  - Python (5% - Tools & Automation)
+  - C++ (50% - Core Systems, Performance Critical)
+  - Blueprint (50% - UI, Prototyping, Visual Logic)
+
+Assets & Resources:
+  - FAB Marketplace (Epic Games)
+  - Quixel Megascans (Ambientes realistas)
+  - Community Assets (Personagens, Props, Weapons)
+  - Unreal Engine Modeling Tools (Ajustes básicos)
 
 Graphics:
   - Lumen (Global Illumination)
