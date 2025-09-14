@@ -866,7 +866,254 @@ package "Nassau Gone Wild" {
 @enduml
 ```
 
-### 3.3.11 Conclusão do Desenho
+### 3.3.11 Diagrama de Base de Dados (Modelo ER)
+
+```plantuml
+@startuml
+skinparam linetype ortho
+skinparam shadowing false
+
+entity "Player" as player {
+  * player_id : UUID <<PK>>
+  --
+  username : VARCHAR(50)
+  email : VARCHAR(100)
+  password_hash : VARCHAR(255)
+  created_at : TIMESTAMP
+  last_login : TIMESTAMP
+  is_active : BOOLEAN
+}
+
+entity "Character" as character {
+  * character_id : UUID <<PK>>
+  --
+  player_id : UUID <<FK>>
+  character_name : VARCHAR(50)
+  level : INT
+  experience : INT
+  skill_points : INT
+  created_at : TIMESTAMP
+  last_played : TIMESTAMP
+  position_x : FLOAT
+  position_y : FLOAT
+  position_z : FLOAT
+}
+
+entity "CharacterStats" as stats {
+  * stats_id : UUID <<PK>>
+  --
+  character_id : UUID <<FK>>
+  max_health : FLOAT
+  current_health : FLOAT
+  max_stamina : FLOAT
+  current_stamina : FLOAT
+  strength : INT
+  agility : INT
+  intelligence : INT
+}
+
+entity "Metabolism" as metabolism {
+  * metabolism_id : UUID <<PK>>
+  --
+  character_id : UUID <<FK>>
+  hunger : FLOAT (0-100)
+  thirst : FLOAT (0-100)
+  temperature : FLOAT
+  last_update : TIMESTAMP
+}
+
+entity "Inventory" as inventory {
+  * inventory_id : UUID <<PK>>
+  --
+  character_id : UUID <<FK>>
+  max_slots : INT
+  max_weight : FLOAT
+  current_weight : FLOAT
+}
+
+entity "InventorySlot" as inv_slot {
+  * slot_id : UUID <<PK>>
+  --
+  inventory_id : UUID <<FK>>
+  item_id : UUID <<FK>>
+  slot_position : INT
+  quantity : INT
+  is_equipped : BOOLEAN
+}
+
+entity "Item" as item {
+  * item_id : UUID <<PK>>
+  --
+  item_name : VARCHAR(100)
+  item_type : ENUM
+  description : TEXT
+  weight : FLOAT
+  base_value : INT
+  max_stack : INT
+  is_consumable : BOOLEAN
+  durability : FLOAT
+  icon_path : VARCHAR(255)
+}
+
+entity "Weapon" as weapon {
+  * weapon_id : UUID <<PK>>
+  --
+  item_id : UUID <<FK>>
+  damage : FLOAT
+  attack_speed : FLOAT
+  weapon_type : ENUM
+  ammo_type : VARCHAR(50)
+  range : FLOAT
+}
+
+entity "Recipe" as recipe {
+  * recipe_id : UUID <<PK>>
+  --
+  recipe_name : VARCHAR(100)
+  result_item_id : UUID <<FK>>
+  result_quantity : INT
+  crafting_time : FLOAT
+  required_level : INT
+  category : VARCHAR(50)
+}
+
+entity "RecipeIngredient" as recipe_ing {
+  * ingredient_id : UUID <<PK>>
+  --
+  recipe_id : UUID <<FK>>
+  item_id : UUID <<FK>>
+  quantity_required : INT
+}
+
+entity "Pet" as pet {
+  * pet_id : UUID <<PK>>
+  --
+  owner_id : UUID <<FK>>
+  pet_name : VARCHAR(50)
+  species : VARCHAR(50)
+  level : INT
+  experience : INT
+  loyalty : FLOAT
+  health : FLOAT
+  is_active : BOOLEAN
+}
+
+entity "PetAbility" as pet_ability {
+  * ability_id : UUID <<PK>>
+  --
+  ability_name : VARCHAR(100)
+  description : TEXT
+  damage : FLOAT
+  cooldown : FLOAT
+}
+
+entity "PetAbilities" as pet_abilities {
+  * pet_ability_id : UUID <<PK>>
+  --
+  pet_id : UUID <<FK>>
+  ability_id : UUID <<FK>>
+  unlock_level : INT
+}
+
+entity "SaveGame" as save {
+  * save_id : UUID <<PK>>
+  --
+  character_id : UUID <<FK>>
+  save_name : VARCHAR(100)
+  save_date : TIMESTAMP
+  play_time : INT
+  world_state : BLOB
+  is_autosave : BOOLEAN
+  save_version : VARCHAR(10)
+}
+
+entity "CombatLog" as combat {
+  * log_id : UUID <<PK>>
+  --
+  character_id : UUID <<FK>>
+  enemy_type : VARCHAR(100)
+  damage_dealt : FLOAT
+  damage_taken : FLOAT
+  combat_result : ENUM
+  timestamp : TIMESTAMP
+}
+
+entity "CraftingHistory" as crafting {
+  * craft_id : UUID <<PK>>
+  --
+  character_id : UUID <<FK>>
+  recipe_id : UUID <<FK>>
+  crafted_at : TIMESTAMP
+  success : BOOLEAN
+}
+
+' Relationships
+player ||--o{ character : "creates"
+character ||--|| stats : "has"
+character ||--|| metabolism : "has"
+character ||--|| inventory : "owns"
+inventory ||--o{ inv_slot : "contains"
+inv_slot }o--|| item : "holds"
+item ||--o| weapon : "can be"
+recipe }o--|| item : "produces"
+recipe ||--o{ recipe_ing : "requires"
+recipe_ing }o--|| item : "uses"
+character ||--o{ pet : "owns"
+pet ||--o{ pet_abilities : "has"
+pet_abilities }o--|| pet_ability : "knows"
+character ||--o{ save : "has"
+character ||--o{ combat : "logs"
+character ||--o{ crafting : "records"
+
+@enduml
+```
+
+#### Descrição das Tabelas Principais
+
+##### Tabelas de Identidade
+- **Player**: Dados de autenticação e conta do jogador
+- **Character**: Personagem jogável com posição no mundo
+- **CharacterStats**: Atributos e estatísticas do personagem
+- **Metabolism**: Sistema de fome, sede e temperatura
+
+##### Tabelas de Inventário
+- **Inventory**: Container principal do inventário
+- **InventorySlot**: Slots individuais com items
+- **Item**: Definição base de todos os items
+- **Weapon**: Especialização de items que são armas
+
+##### Tabelas de Crafting
+- **Recipe**: Receitas disponíveis no jogo
+- **RecipeIngredient**: Ingredientes necessários para cada receita
+- **CraftingHistory**: Histórico de items craftados
+
+##### Tabelas de Pets
+- **Pet**: Companheiros capturados
+- **PetAbility**: Habilidades disponíveis
+- **PetAbilities**: Relação entre pets e suas habilidades
+
+##### Tabelas de Persistência
+- **SaveGame**: Estados de jogo salvos
+- **CombatLog**: Histórico de combates
+- **CraftingHistory**: Histórico de crafting
+
+#### Índices Recomendados
+
+```sql
+-- Índices para performance
+CREATE INDEX idx_character_player ON Character(player_id);
+CREATE INDEX idx_inventory_character ON Inventory(character_id);
+CREATE INDEX idx_invslot_inventory ON InventorySlot(inventory_id);
+CREATE INDEX idx_pet_owner ON Pet(owner_id);
+CREATE INDEX idx_save_character ON SaveGame(character_id, save_date DESC);
+CREATE INDEX idx_combat_character ON CombatLog(character_id, timestamp DESC);
+
+-- Índices únicos
+CREATE UNIQUE INDEX idx_player_email ON Player(email);
+CREATE UNIQUE INDEX idx_character_name ON Character(character_name);
+```
+
+### 3.3.12 Conclusão do Desenho
 
 A arquitetura proposta oferece:
 - **Modularidade**: Sistemas independentes facilitam manutenção e expansão
