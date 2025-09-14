@@ -838,15 +838,13 @@ participant "Combat System" as CS
 participant "Animation System" as Anim
 participant "Enemy AI" as Enemy
 participant "Damage System" as DS
-participant "Metabolism System" as MS
 
-== Ataque do Jogador ==
 Player -> Input: Press Attack
 Input -> CC: ProcessAttackInput()
 CC -> CS: InitiateAttack()
 
-CS -> MS: CheckStamina()
-alt Has Stamina > 10
+CS -> CS: CheckStamina()
+alt Has Stamina
     CS -> Anim: PlayAttackAnimation()
     CS -> CS: CreateHitBox()
     CS -> Enemy: CheckCollision()
@@ -859,57 +857,14 @@ alt Has Stamina > 10
         alt Enemy Defeated
             Enemy -> CC: GrantExperience()
             Enemy -> CC: DropLoot()
-            Enemy -> Enemy: Destroy()
         else Enemy Survives
-            Enemy -> Enemy: TriggerReaction()
+            Enemy -> CS: InitiateCounterAttack()
         end
-    else Miss
-        CS -> Anim: PlayMissAnimation()
     end
     
-    CS -> MS: ConsumeStamina(-15)
-    MS -> MS: UpdateStamina()
+    CS -> CC: ConsumeStamina()
 else No Stamina
     CS -> CC: ShowWarning("Sem stamina!")
-    CS -> MS: ApplyExhaustion()
-    MS -> CC: ReduceMovementSpeed(50%)
-    MS -> CC: ApplyDamage(-5)
-    note over CC: Dano por exaustão
-end
-
-== Contra-Ataque Inimigo ==
-Enemy -> CS: InitiateCounterAttack()
-CS -> CS: CalculateHitChance()
-
-alt Enemy Hits Player
-    Enemy -> Anim: PlayEnemyAttack()
-    Enemy -> DS: CalculateDamage()
-    
-    alt Player Blocking
-        CS -> MS: CheckStamina()
-        alt Has Stamina > 5
-            DS -> DS: ReduceDamage(50%)
-            MS -> MS: ConsumeStamina(-5)
-            DS -> CC: ApplyDamage(reducedDamage)
-        else No Stamina to Block
-            DS -> CC: ApplyDamage(fullDamage)
-            CC -> Anim: PlayStaggerAnimation()
-        end
-    else Not Blocking
-        DS -> CC: ApplyDamage(fullDamage)
-    end
-    
-    CC -> MS: UpdateHealth()
-    
-    alt Player Health <= 0
-        CC -> CC: TriggerDeath()
-        CC -> Anim: PlayDeathAnimation()
-        CC -> CS: EndCombat()
-    else Player Survives
-        CC -> Anim: PlayHitReaction()
-    end
-else Enemy Misses
-    Enemy -> Anim: PlayMissAnimation()
 end
 
 @enduml
