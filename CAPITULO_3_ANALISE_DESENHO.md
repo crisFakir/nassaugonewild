@@ -357,9 +357,25 @@ Esta arquitetura de dados garante:
 - **Versionamento** (RNF05): Git LFS para dados binários grandes
 - **Integridade** (RF05): Gestão consistente do inventário
 
-### 3.3.6 Diagramas de Casos de Uso
+### 3.3.6 Diagramas e Descrições de Casos de Uso
 
 #### 3.3.6.1 UC Menu e Sistema de Personagem (RF01, RF02)
+
+##### Descrições dos Casos de Uso
+
+| ID | Caso de Uso | Descrição | Pré-condições | Pós-condições |
+|----|-------------|-----------|---------------|---------------|
+| UC1_1 | Iniciar Jogo | O jogador acede ao menu principal do jogo | Jogo instalado e executado | Menu principal apresentado |
+| UC1_2 | Novo Jogo | Criar uma nova partida desde o início | Menu principal ativo | Personagem criado e mundo iniciado |
+| UC1_3 | Carregar Jogo | Retomar uma partida previamente guardada | Existir pelo menos um save | Jogo carregado no estado guardado |
+| UC1_4 | Sair do Jogo | Encerrar a aplicação | Menu principal ativo | Aplicação fechada |
+| UC2_1 | Criar Personagem | Processo de criação de novo personagem | Novo jogo iniciado | Personagem criado com atributos base |
+| UC2_2 | Personalizar Aparência | Ajustar características visuais do personagem | Em criação de personagem | Aparência definida |
+| UC2_3 | Definir Nome | Atribuir nome único ao personagem | Em criação de personagem | Nome validado e atribuído |
+| UC2_4 | Movimentar Personagem | Controlar movimento básico do personagem | Personagem no mundo | Posição atualizada |
+| UC2_5 | Correr/Sprint | Movimento acelerado consumindo stamina | Personagem em movimento, stamina > 0 | Velocidade aumentada, stamina reduzida |
+| UC2_6 | Saltar | Executar salto vertical ou direcional | Personagem no chão | Impulso vertical aplicado |
+| UC2_7 | Nadar | Movimento aquático quando em água | Personagem na água | Física de natação ativa |
 
 ```plantuml
 @startuml
@@ -403,6 +419,24 @@ UC2_4 ..> UC2_7 : <<extend>>
 ```
 
 #### 3.3.6.2 UC Sistema de Combate (RF03)
+
+##### Descrições dos Casos de Uso
+
+| ID | Caso de Uso | Descrição | Pré-condições | Pós-condições |
+|----|-------------|-----------|---------------|---------------|
+| UC3_1 | Iniciar Combate | Entrar em modo de combate com inimigo | Inimigo ao alcance ou provocado | Modo combate ativo |
+| UC3_2 | Atacar Corpo a Corpo | Executar ataque melee contra alvo | Em combate, alcance próximo | Dano aplicado se acertar |
+| UC3_3 | Usar Punhos | Combate desarmado com punhos e pontapés | Sem arma equipada | Dano baixo aplicado |
+| UC3_4 | Usar Espada | Ataque com arma branca cortante | Espada equipada | Dano médio-alto, durabilidade reduzida |
+| UC3_5 | Usar Faca | Ataque rápido com arma perfurante | Faca equipada | Dano médio, ataque rápido |
+| UC3_6 | Atacar à Distância | Disparar projétil contra alvo | Arma de fogo equipada | Munição consumida, dano aplicado |
+| UC3_7 | Usar Pistola | Disparo único de curto-médio alcance | Pistola equipada e carregada | Tiro disparado, recarga necessária |
+| UC3_8 | Usar Mosquete | Disparo potente de longo alcance | Mosquete equipado | Alto dano, recarga lenta |
+| UC3_9 | Bloquear | Reduzir dano recebido com defesa | Em combate, stamina > 0 | Dano reduzido, stamina consumida |
+| UC3_10 | Esquivar | Evitar ataque com movimento evasivo | Em combate, stamina > 10 | Invulnerabilidade momentânea |
+| UC3_11 | Combate Naval | Batalha entre embarcações | No navio, em águas navegáveis | Navio inimigo danificado/afundado |
+| UC3_12 | Disparar Canhões | Atacar com artilharia naval | Canhões carregados, alvo em mira | Projéteis disparados, recarga iniciada |
+| UC3_13 | Abordar Navio | Invadir navio inimigo para combate | Navios próximos, velocidade baixa | Transição para combate corpo a corpo |
 
 ```plantuml
 @startuml
@@ -453,6 +487,23 @@ enemy --> UC3_1
 
 #### 3.3.6.3 UC Inventário e Crafting (RF05, RF06)
 
+##### Descrições dos Casos de Uso
+
+| ID | Caso de Uso | Descrição | Pré-condições | Pós-condições |
+|----|-------------|-----------|---------------|---------------|
+| UC5_1 | Abrir Inventário | Aceder ao menu de gestão de items | Personagem ativo | Interface inventário visível |
+| UC5_2 | Recolher Item | Apanhar item do mundo para inventário | Item ao alcance, espaço disponível | Item adicionado ao inventário |
+| UC5_3 | Equipar Item | Colocar item em slot de equipamento | Item equipável no inventário | Item equipado e stats atualizados |
+| UC5_4 | Largar Item | Remover item do inventário para o mundo | Item selecionado | Item removido, spawned no mundo |
+| UC5_5 | Organizar Items | Reorganizar items nos slots | Inventário aberto | Items reorganizados |
+| UC5_6 | Verificar Peso | Consultar peso atual vs capacidade | Inventário aberto | Informação de peso apresentada |
+| UC6_1 | Abrir Menu Craft | Aceder interface de criação de items | Personagem ativo | Menu crafting visível |
+| UC6_2 | Selecionar Receita | Escolher item para craftar | Menu craft aberto, receitas conhecidas | Receita selecionada |
+| UC6_3 | Verificar Materiais | Confirmar recursos necessários | Receita selecionada | Disponibilidade mostrada |
+| UC6_4 | Craftar Item | Criar novo item com recursos | Materiais suficientes | Item criado, recursos consumidos |
+| UC6_5 | Melhorar Equipamento | Aprimorar stats de equipamento | Item melhorável, recursos disponíveis | Item melhorado |
+| UC6_6 | Construir Estrutura | Criar elementos de construção | Modo construção, recursos disponíveis | Estrutura colocada no mundo |
+
 ```plantuml
 @startuml
 skinparam packageStyle rectangle
@@ -501,6 +552,22 @@ UC6_4 ..> UC5_1 : <<include>>
 
 #### 3.3.6.4 UC Navegação e Exploração (RF04, RF07)
 
+##### Descrições dos Casos de Uso
+
+| ID | Caso de Uso | Descrição | Pré-condições | Pós-condições |
+|----|-------------|-----------|---------------|---------------|
+| UC4_1 | Explorar Mundo | Navegar livremente pelo mundo aberto | Personagem no mundo | Novas áreas descobertas |
+| UC4_2 | Explorar Ilha | Investigar ilha específica a pé | Personagem em terra | Pontos de interesse revelados |
+| UC4_3 | Descobrir Locais | Encontrar novos pontos de interesse | Exploração ativa | Local adicionado ao mapa |
+| UC4_4 | Abrir Mapa | Consultar mapa do mundo | Personagem ativo | Interface mapa visível |
+| UC4_5 | Marcar Localização | Adicionar marcador personalizado | Mapa aberto | Marcador criado no mapa |
+| UC7_1 | Navegar Navio | Controlar embarcação no mar | A bordo do navio, capitão | Navio em movimento |
+| UC7_2 | Içar Velas | Ajustar velas para velocidade | No navio, próximo das velas | Velocidade alterada |
+| UC7_3 | Virar Leme | Controlar direção do navio | No leme | Direção alterada |
+| UC7_4 | Largar Âncora | Parar navio na posição atual | No navio, águas calmas | Navio ancorado |
+| UC7_5 | Subir ao Mastro | Escalar mastro para observação | No navio, parado ou lento | Vista elevada ativa |
+| UC7_6 | Explorar Submarino | Mergulhar para exploração subaquática | Em águas profundas | Ambiente submarino acessível |
+
 ```plantuml
 @startuml
 skinparam packageStyle rectangle
@@ -544,6 +611,22 @@ system --> UC4_3 : gera eventos
 ```
 
 #### 3.3.6.5 UC Sistema de Pets (RF08)
+
+##### Descrições dos Casos de Uso
+
+| ID | Caso de Uso | Descrição | Pré-condições | Pós-condições |
+|----|-------------|-----------|---------------|---------------|
+| UC8_1 | Capturar Pet | Processo de captura de animal selvagem | Animal enfraquecido, item captura disponível | Pet capturado com sucesso |
+| UC8_2 | Domesticar Pet | Tornar animal capturado em companheiro | Pet capturado, tempo/recursos investidos | Pet domesticado e leal |
+| UC8_3 | Nomear Pet | Atribuir nome personalizado ao pet | Pet domesticado | Nome definido |
+| UC8_4 | Comandar Pet | Dar ordens ao companheiro | Pet ativo e próximo | Comando iniciado |
+| UC8_5 | Ordenar Atacar | Pet ataca alvo designado | Em combate, alvo válido | Pet engaja em combate |
+| UC8_6 | Ordenar Defender | Pet protege jogador ou área | Pet ativo | Pet em modo defensivo |
+| UC8_7 | Ordenar Caçar | Pet procura recursos ou presas | Pet com habilidade caça | Pet inicia busca autónoma |
+| UC8_8 | Ordenar Seguir | Pet acompanha jogador | Pet ativo | Pet segue jogador |
+| UC8_9 | Treinar Pet | Melhorar habilidades do pet | Pet com experiência suficiente | Nível ou habilidade aumentada |
+| UC8_10 | Alimentar Pet | Fornecer comida ao companheiro | Comida disponível, pet com fome | Fome saciada, lealdade aumentada |
+| UC8_11 | Verificar Stats | Consultar estado e atributos do pet | Pet ativo | Interface stats visível |
 
 ```plantuml
 @startuml
@@ -589,6 +672,23 @@ pet --> UC8_7 : executa
 ```
 
 #### 3.3.6.6 UC Sistema Save/Load e Metabolismo (RF09, RF02)
+
+##### Descrições dos Casos de Uso
+
+| ID | Caso de Uso | Descrição | Pré-condições | Pós-condições |
+|----|-------------|-----------|---------------|---------------|
+| UC9_1 | Guardar Jogo | Preservar estado atual do jogo | Jogo ativo, não em combate | Save criado com timestamp |
+| UC9_2 | Save Manual | Jogador guarda progresso manualmente | Menu save acessível | Ficheiro save criado/atualizado |
+| UC9_3 | Save Automático | Sistema guarda progresso periodicamente | Checkpoint alcançado ou timer | Save automático criado |
+| UC9_4 | Carregar Save | Restaurar estado previamente guardado | Save válido existe | Jogo restaurado ao estado guardado |
+| UC9_5 | Eliminar Save | Remover ficheiro de save | Save selecionado | Save permanentemente removido |
+| UC2_8 | Monitorar Metabolismo | Sistema rastreia stats vitais | Personagem ativo | Stats atualizados continuamente |
+| UC2_9 | Comer | Consumir alimento para saciar fome | Comida no inventário | Fome reduzida, possível buff |
+| UC2_10 | Beber | Consumir líquido para saciar sede | Bebida disponível | Sede reduzida, stamina recuperada |
+| UC2_11 | Descansar | Recuperar energia através de repouso | Local seguro, não em combate | Saúde/stamina regeneradas |
+| UC2_12 | Verificar Stats | Consultar estado do metabolismo | Personagem ativo | UI stats visível |
+| UC2_13 | Regenerar Stamina | Recuperação automática de stamina | Não em sprint, stamina < max | Stamina aumenta gradualmente |
+| UC2_14 | Curar-se | Usar item médico ou habilidade | Item curativo ou skill disponível | HP restaurado parcial/totalmente |
 
 ```plantuml
 @startuml
