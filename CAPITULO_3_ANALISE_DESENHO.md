@@ -68,11 +68,6 @@ Antes de detalhar a solução, apresenta-se uma análise quantitativa que fundam
 | **RNF03** | **Linguagem Principal** | Desenvolvimento de sistemas core em C++ | Performance crítica, controlo de memória |
 | **RNF04** | **Prototipagem Visual** | Utilização de Blueprints para UI e lógica de gameplay | Iteração rápida, facilidade de ajustes |
 | **RNF05** | **Controlo de Versões** | Git com Git LFS para versionamento de código e assets | Gestão eficiente de ficheiros grandes, histórico de alterações |
-| **RNF06** | **Performance** | Manter 60 FPS estáveis em hardware médio (GTX 1060 6GB) | Experiência de jogo fluida e acessível |
-| **RNF07** | **Tempo de Loading** | Carregamento inicial inferior a 30 segundos | Manter engagement do jogador |
-| **RNF08** | **Tamanho da Build** | Build final não deve exceder 50GB | Viabilidade de distribuição digital |
-| **RNF09** | **Compatibilidade** | Suporte para Windows 10/11 64-bit | Alcançar maior base de jogadores PC |
-| **RNF10** | **Escalabilidade** | Arquitetura modular permitindo adição futura de conteúdo | Facilitar desenvolvimento pós-lançamento |
 
 ## 3.3 Desenho da Solução
 
@@ -88,13 +83,13 @@ A arquitetura em 4 camadas foi escolhida para responder diretamente aos requisit
 |--------|---------------------|--------------|
 | **Presentation Layer** | RF01 (Menu), RF05 (UI Inventário), RF11 (UI Social) | Separação clara entre lógica e apresentação permite iteração rápida com Blueprints (RNF04) |
 | **Game Logic Layer** | RF02-RF11 (todos os sistemas de gameplay) | Modularização permite desenvolvimento paralelo e testes independentes de cada sistema |
-| **Core Services** | RNF06 (Performance), RNF07 (Loading), RF02 (Save/Load) | Serviços centralizados garantem consistência e otimização |
-| **Data Layer** | RNF05 (Git/LFS), RNF10 (Escalabilidade) | Abstração de dados facilita versionamento e expansão futura |
+| **Core Services** | RF02 (Save/Load), RNF03 (C++ Performance) | Serviços centralizados em C++ garantem performance e consistência |
+| **Data Layer** | RNF05 (Git/LFS), RF09 (Economia) | Abstração de dados facilita versionamento e gestão de transações |
 
 Esta arquitetura garante:
 - **RF04 (Mundo Aberto)**: Streaming eficiente através da separação de camadas
-- **RNF06 (60 FPS)**: Otimização por camada sem interdependências desnecessárias
-- **RNF10 (Escalabilidade)**: Novos módulos podem ser adicionados sem refatoração
+- **RNF01 (Unreal Engine)**: Aproveitamento total das capacidades do motor
+- **RNF03 (C++)**: Sistemas críticos otimizados para máxima performance
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -337,8 +332,8 @@ A escolha do modelo híbrido justifica-se pela análise dos requisitos e diagram
 | Tipo de Dados | Artefactos Relacionados | Justificação |
 |---------------|------------------------|--------------|
 | **SQLite (Estruturado)** | Diagrama de Domínio (Player, Character, Inventory) | RF05 exige queries complexas para inventário; RF09 requer transações ACID para economia |
-| **Serialização Binária** | Diagrama de Classes (ANassauCharacter, UMetabolismSystem) | RF02 necessita saves rápidos de estados complexos; RNF07 limita tempo de loading |
-| **Estruturas em Memória** | Diagrama de Sequência (Combat Flow) | RF03 requer acesso instantâneo para combate; RNF06 exige 60 FPS |
+| **Serialização Binária** | Diagrama de Classes (ANassauCharacter, UMetabolismSystem) | RF02 necessita saves rápidos de estados complexos; RNF01 (UE) suporta serialização nativa |
+| **Estruturas em Memória** | Diagrama de Sequência (Combat Flow) | RF03 requer acesso instantâneo para combate; RNF03 (C++) permite gestão eficiente |
 
 ##### Mapeamento Entidade-Dados
 
@@ -361,9 +356,9 @@ World (Procedural + Cache)
 ```
 
 Esta arquitetura de dados garante:
-- **Performance** (RNF06): Dados críticos em memória
+- **Performance** (RNF03): Dados críticos em memória com C++
 - **Persistência** (RF01): Estados salvos de forma robusta
-- **Escalabilidade** (RNF10): Novos tipos de dados facilmente integráveis
+- **Versionamento** (RNF05): Git LFS para dados binários grandes
 - **Consistência** (RF09): Transações económicas ACID-compliant
 
 ### 3.3.6 Diagrama de Casos de Uso
