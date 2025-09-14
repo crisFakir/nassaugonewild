@@ -78,7 +78,23 @@ Antes de detalhar a solução, apresenta-se uma análise quantitativa que fundam
 
 ### 3.3.1 Arquitetura Global do Sistema
 
-A solução adota uma arquitetura modular em camadas, seguindo o padrão Model-View-Controller (MVC) adaptado para desenvolvimento de jogos:
+A solução adota uma arquitetura modular em camadas, seguindo o padrão Model-View-Controller (MVC) adaptado para desenvolvimento de jogos.
+
+#### Justificação da Arquitetura com Base nos Requisitos
+
+A arquitetura em 4 camadas foi escolhida para responder diretamente aos requisitos identificados:
+
+| Camada | Requisitos Atendidos | Justificação |
+|--------|---------------------|--------------|
+| **Presentation Layer** | RF01 (Menu), RF05 (UI Inventário), RF11 (UI Social) | Separação clara entre lógica e apresentação permite iteração rápida com Blueprints (RNF04) |
+| **Game Logic Layer** | RF02-RF11 (todos os sistemas de gameplay) | Modularização permite desenvolvimento paralelo e testes independentes de cada sistema |
+| **Core Services** | RNF06 (Performance), RNF07 (Loading), RF02 (Save/Load) | Serviços centralizados garantem consistência e otimização |
+| **Data Layer** | RNF05 (Git/LFS), RNF10 (Escalabilidade) | Abstração de dados facilita versionamento e expansão futura |
+
+Esta arquitetura garante:
+- **RF04 (Mundo Aberto)**: Streaming eficiente através da separação de camadas
+- **RNF06 (60 FPS)**: Otimização por camada sem interdependências desnecessárias
+- **RNF10 (Escalabilidade)**: Novos módulos podem ser adicionados sem refatoração
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -279,16 +295,78 @@ classDiagram
 | **Command** | Input System, Action Queue | Undo/Redo, replay de ações |
 | **Component** | Character Abilities, Ship Parts | Composição flexível de funcionalidades |
 
-### 3.3.4 Modelo de Dados
+### 3.3.4 Especificação Global do Sistema
+
+Com base nos diagramas apresentados, o sistema Nassau Gone Wild opera segundo a seguinte especificação:
+
+#### Fluxo Principal de Execução
+
+1. **Inicialização** (Diagrama de Componentes - Data Layer)
+   - Carregamento de configurações e assets
+   - Inicialização dos Core Services
+   - Setup do Game Database
+
+2. **Menu Principal** (UC Diagrama - UC1, RF01)
+   - Opções de novo jogo ou carregar
+   - Configurações de sistema
+   - Transição para gameplay
+
+3. **Gameplay Loop** (Diagrama de Classes + Sequência)
+   - **Input Processing**: Captura e processamento de comandos
+   - **Game Logic Update**: Atualização de todos os sistemas
+   - **Physics Simulation**: Cálculos de física (Chaos Engine)
+   - **AI Processing**: Comportamento de NPCs e Pets
+   - **Rendering**: Apresentação visual (Lumen/Nanite)
+
+4. **Sistemas Concorrentes** (Diagrama de Domínio)
+   - Metabolismo atualiza a cada frame (RF02)
+   - Economia processa transações em tempo real (RF09)
+   - Sistema social rastreia interações continuamente (RF11)
+
+### 3.3.5 Modelo de Dados
 
 O modelo de dados segue uma abordagem híbrida, combinando:
 - **Dados Estruturados**: Para inventário, stats, progressão (SQLite local)
 - **Dados Binários**: Para saves rápidos, configurações (serialização UE)
 - **Dados em Memória**: Para runtime, combate, física (estruturas C++)
 
-Esta arquitetura garante performance otimizada mantendo persistência robusta e permitindo expansão futura do sistema.
+#### Justificação do Modelo de Dados com Base nos Artefactos
 
-### 3.3.5 Diagrama de Casos de Uso
+A escolha do modelo híbrido justifica-se pela análise dos requisitos e diagramas:
+
+| Tipo de Dados | Artefactos Relacionados | Justificação |
+|---------------|------------------------|--------------|
+| **SQLite (Estruturado)** | Diagrama de Domínio (Player, Character, Inventory) | RF05 exige queries complexas para inventário; RF09 requer transações ACID para economia |
+| **Serialização Binária** | Diagrama de Classes (ANassauCharacter, UMetabolismSystem) | RF02 necessita saves rápidos de estados complexos; RNF07 limita tempo de loading |
+| **Estruturas em Memória** | Diagrama de Sequência (Combat Flow) | RF03 requer acesso instantâneo para combate; RNF06 exige 60 FPS |
+
+##### Mapeamento Entidade-Dados
+
+Com base no Diagrama de Domínio:
+
+```
+Player (SQLite - Tabela persistente)
+  └── Character (Híbrido)
+      ├── Attributes (Memória - Performance)
+      ├── Metabolism (Memória + Binário - Estado volátil)
+      ├── Inventory (SQLite - Queries complexas)
+      └── Equipment (Binário - Save rápido)
+
+Ship (Binário - Estado complexo)
+  └── Crew (SQLite - Relações N:M)
+
+World (Procedural + Cache)
+  └── Islands (Streaming - Chunks binários)
+      └── Locations (SQLite - POIs persistentes)
+```
+
+Esta arquitetura de dados garante:
+- **Performance** (RNF06): Dados críticos em memória
+- **Persistência** (RF01): Estados salvos de forma robusta
+- **Escalabilidade** (RNF10): Novos tipos de dados facilmente integráveis
+- **Consistência** (RF09): Transações económicas ACID-compliant
+
+### 3.3.6 Diagrama de Casos de Uso
 
 ```plantuml
 @startuml
@@ -338,7 +416,7 @@ system --> UC11
 @enduml
 ```
 
-### 3.3.6 Diagrama de Classes Principal
+### 3.3.7 Diagrama de Classes Principal
 
 ```plantuml
 @startuml
@@ -425,7 +503,7 @@ UCraftingSystem ..> UInventoryComponent : uses
 @enduml
 ```
 
-### 3.3.7 Diagrama de Sequência - Fluxo de Combate
+### 3.3.8 Diagrama de Sequência - Fluxo de Combate
 
 ```plantuml
 @startuml
@@ -470,7 +548,7 @@ end
 @enduml
 ```
 
-### 3.3.8 Diagrama de Estados - Sistema de Movimento
+### 3.3.9 Diagrama de Estados - Sistema de Movimento
 
 ```plantuml
 @startuml
@@ -512,7 +590,7 @@ Death --> [*]
 @enduml
 ```
 
-### 3.3.9 Diagrama de Componentes
+### 3.3.10 Diagrama de Componentes
 
 ```plantuml
 @startuml
@@ -565,7 +643,7 @@ package "Nassau Gone Wild" {
 @enduml
 ```
 
-### 3.3.10 Conclusão do Desenho
+### 3.3.11 Conclusão do Desenho
 
 A arquitetura proposta oferece:
 - **Modularidade**: Sistemas independentes facilitam manutenção e expansão
