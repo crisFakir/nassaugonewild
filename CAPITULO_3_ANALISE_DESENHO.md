@@ -870,7 +870,176 @@ end
 @enduml
 ```
 
-### 3.3.9 Diagrama de Estados - Sistema de Movimento
+### 3.3.9 Diagrama de Sequência - Sistema de Inventário e Crafting
+
+```plantuml
+@startuml
+skinparam sequenceMessageAlign center
+skinparam shadowing false
+
+actor Player
+participant "UI Manager" as UI
+participant "Inventory System" as Inv
+participant "Crafting System" as Craft
+participant "Item Database" as ItemDB
+participant "Character Stats" as Stats
+participant "Save System" as Save
+
+== Recolher Item ==
+Player -> UI: Pressiona E (Interact)
+UI -> Inv: PickupItem(itemID)
+Inv -> Inv: CheckWeight()
+Inv -> Inv: CheckSlotAvailable()
+
+alt Espaço Disponível
+    Inv -> ItemDB: GetItemData(itemID)
+    ItemDB --> Inv: ItemProperties
+    Inv -> Inv: AddToSlot(item)
+    Inv -> Stats: UpdateWeight(+itemWeight)
+    Inv -> UI: ShowNotification("Item recolhido")
+    Inv -> Save: MarkDirty()
+else Inventário Cheio
+    Inv -> UI: ShowError("Inventário cheio")
+end
+
+== Craftar Item ==
+Player -> UI: Abre Menu Craft (Tab)
+UI -> Craft: RequestRecipeList()
+Craft -> ItemDB: GetKnownRecipes(playerLevel)
+ItemDB --> Craft: RecipeList[]
+
+Player -> UI: Seleciona Receita
+UI -> Craft: SelectRecipe(recipeID)
+Craft -> ItemDB: GetRequirements(recipeID)
+ItemDB --> Craft: Requirements[]
+
+Craft -> Inv: CheckMaterials(requirements)
+Inv -> Inv: VerifyQuantities()
+Inv --> Craft: MaterialsAvailable(bool)
+
+alt Materiais Suficientes
+    Player -> UI: Confirma Craft
+    UI -> Craft: ExecuteCraft()
+    Craft -> Inv: ConsumeMaterials(requirements)
+    Inv -> Stats: UpdateWeight(-materialsWeight)
+    
+    Craft -> Craft: PlayCraftAnimation()
+    note over Craft: 2-5 segundos
+    
+    Craft -> ItemDB: CreateItem(resultID)
+    ItemDB --> Craft: NewItem
+    Craft -> Inv: AddItem(newItem)
+    Inv -> Stats: UpdateWeight(+itemWeight)
+    
+    Craft -> UI: ShowSuccess("Item criado!")
+    Craft -> Save: SaveProgress()
+else Materiais Insuficientes
+    Craft -> UI: ShowMissing(missingList)
+end
+
+@enduml
+```
+
+### 3.3.10 Diagrama de Sequência - Sistema Save/Load
+
+```plantuml
+@startuml
+skinparam sequenceMessageAlign center
+skinparam shadowing false
+
+actor Player
+participant "Menu System" as Menu
+participant "Save Manager" as SaveMgr
+participant "Game State" as GameState
+participant "Character Data" as CharData
+participant "Inventory System" as Inv
+participant "Pet System" as Pet
+participant "File System" as File
+database "Save Files" as DB
+
+== Save Manual ==
+Player -> Menu: Acede Menu Save
+Menu -> SaveMgr: RequestSave(manual)
+
+SaveMgr -> SaveMgr: ValidateSaveConditions()
+note right: Não em combate\nNão em cutscene
+
+alt Pode Guardar
+    SaveMgr -> GameState: GatherWorldState()
+    GameState --> SaveMgr: WorldData
+    
+    SaveMgr -> CharData: SerializeCharacter()
+    CharData -> CharData: PackageStats()
+    CharData -> CharData: PackagePosition()
+    CharData --> SaveMgr: CharacterBlob
+    
+    SaveMgr -> Inv: SerializeInventory()
+    Inv -> Inv: CompressItems()
+    Inv --> SaveMgr: InventoryBlob
+    
+    SaveMgr -> Pet: SerializePets()
+    Pet --> SaveMgr: PetsBlob
+    
+    SaveMgr -> SaveMgr: CreateSavePackage()
+    SaveMgr -> SaveMgr: AddTimestamp()
+    SaveMgr -> SaveMgr: CalculateChecksum()
+    
+    SaveMgr -> File: WriteToDisk(saveData)
+    File -> DB: Store(fileName, data)
+    DB --> File: Success
+    File --> SaveMgr: WriteComplete
+    
+    SaveMgr -> Menu: ShowConfirmation("Jogo Guardado")
+else Não Pode Guardar
+    SaveMgr -> Menu: ShowError("Impossível guardar agora")
+end
+
+== Load Game ==
+Player -> Menu: Seleciona Save
+Menu -> SaveMgr: RequestLoad(saveID)
+
+SaveMgr -> File: ReadFromDisk(saveID)
+File -> DB: Retrieve(saveID)
+DB --> File: SaveData
+File --> SaveMgr: RawData
+
+SaveMgr -> SaveMgr: ValidateChecksum()
+SaveMgr -> SaveMgr: CheckVersion()
+
+alt Save Válido
+    SaveMgr -> GameState: PrepareLoad()
+    GameState -> GameState: ClearCurrentState()
+    
+    SaveMgr -> SaveMgr: DecompressData()
+    
+    SaveMgr -> CharData: RestoreCharacter(charBlob)
+    CharData -> CharData: UnpackStats()
+    CharData -> CharData: SetPosition()
+    CharData --> SaveMgr: CharacterLoaded
+    
+    SaveMgr -> Inv: RestoreInventory(invBlob)
+    Inv -> Inv: RebuildSlots()
+    Inv -> Inv: ValidateItems()
+    Inv --> SaveMgr: InventoryLoaded
+    
+    SaveMgr -> Pet: RestorePets(petsBlob)
+    Pet -> Pet: SpawnPets()
+    Pet --> SaveMgr: PetsLoaded
+    
+    SaveMgr -> GameState: RestoreWorld(worldData)
+    GameState -> GameState: RebuildEnvironment()
+    
+    SaveMgr -> Menu: StartGame()
+    Menu -> Player: FadeIn()
+else Save Corrupto
+    SaveMgr -> Menu: ShowError("Save corrupto")
+    SaveMgr -> Menu: OfferBackup()
+end
+
+@enduml
+```
+
+### 3.3.11 Diagrama de Estados - Sistema de Movimento
 
 ```plantuml
 @startuml
