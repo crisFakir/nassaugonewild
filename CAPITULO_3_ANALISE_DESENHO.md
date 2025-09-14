@@ -92,41 +92,35 @@ Esta arquitetura garante:
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                   Presentation Layer                     │
-│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐      │
-│  │   HUD   │ │  Menu   │ │Inventory│ │Crafting │      │
-│  │         │ │ Initial │ │   UI    │ │   UI    │      │
-│  └─────────┘ └─────────┘ └─────────┘ └─────────┘      │
+│     ┌─────────────┐          ┌─────────────┐           │
+│     │ Main Menu   │          │   Game UI   │           │
+│     └─────────────┘          └─────────────┘           │
 └─────────────────────────────────────────────────────────┘
                             ↕
 ┌─────────────────────────────────────────────────────────┐
 │                    Game Logic Layer                      │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
-│  │   Character  │ │    Combat    │ │  Metabolism  │   │
-│  │   Controller │ │    System    │ │    System    │   │
-│  └──────────────┘ └──────────────┘ └──────────────┘   │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
-│  │  Navigation  │ │   Crafting   │ │     Pet      │   │
+│  │  Character   │ │    Combat    │ │   Crafting   │   │
 │  │    System    │ │    System    │ │    System    │   │
 │  └──────────────┘ └──────────────┘ └──────────────┘   │
+│                  ┌──────────────┐                       │
+│                  │  Pet System  │                       │
+│                  └──────────────┘                       │
 └─────────────────────────────────────────────────────────┘
                             ↕
 ┌─────────────────────────────────────────────────────────┐
 │                     Core Services                        │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
-│  │  Save/Load   │ │   Physics    │ │      AI      │   │
-│  │    System    │ │    Engine    │ │  Framework   │   │
+│  │  Save/Load   │ │   Physics    │ │  Inventory   │   │
+│  │    System    │ │    Engine    │ │   Manager    │   │
 │  └──────────────┘ └──────────────┘ └──────────────┘   │
-│  ┌──────────────────────────────────────────────────┐   │
-│  │            Inventory Manager                     │   │
-│  └──────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────┘
                             ↕
 ┌─────────────────────────────────────────────────────────┐
 │                      Data Layer                          │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
-│  │   Game DB    │ │  Save Files  │ │    Asset     │   │
-│  │              │ │              │ │   Manager    │   │
-│  └──────────────┘ └──────────────┘ └──────────────┘   │
+│                  ┌──────────────┐                       │
+│                  │  Game Data   │                       │
+│                  └──────────────┘                       │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -602,60 +596,38 @@ package "Nassau Gone Wild" {
   
   package "Presentation Layer" {
     component [Main Menu] <<UI>>
-    component [HUD] <<UI>>
-    component [Inventory UI] <<UI>>
-    component [Crafting UI] <<UI>>
+    component [Game UI] <<UI>>
   }
   
   package "Game Logic Layer" {
-    component [Character Controller] <<Gameplay>>
+    component [Character System] <<Gameplay>>
     component [Combat System] <<Gameplay>>
-    component [Metabolism System] <<Gameplay>>
     component [Crafting System] <<Gameplay>>
     component [Pet System] <<Gameplay>>
-    component [Navigation System] <<Gameplay>>
   }
   
   package "Core Services" {
     component [Inventory Manager] <<Core>>
     component [Save/Load System] <<Core>>
     component [Physics Engine] <<Core>>
-    component [AI Framework] <<Core>>
   }
   
   package "Data Layer" {
-    component [Game Database] <<Data>>
-    component [Asset Manager] <<Data>>
-    database "Save Files"
+    database "Game Data" <<Data>>
   }
 }
 
-' UI Connections
+' Primary connections
 [Main Menu] --> [Save/Load System]
-[HUD] --> [Character Controller]
-[HUD] --> [Metabolism System]
-[Inventory UI] --> [Inventory Manager]
-[Crafting UI] --> [Crafting System]
-
-' Game Logic Connections
-[Character Controller] --> [Combat System]
-[Character Controller] --> [Metabolism System]
-[Character Controller] --> [Physics Engine]
-[Navigation System] --> [Physics Engine]
-[Pet System] --> [AI Framework]
+[Game UI] --> [Character System]
+[Character System] --> [Combat System]
+[Character System] --> [Physics Engine]
 [Crafting System] --> [Inventory Manager]
+[Pet System] --> [Character System]
 
-' Core Services to Data
-[Save/Load System] --> "Save Files"
-[Save/Load System] --> [Game Database]
-[Inventory Manager] --> [Game Database]
-[Asset Manager] --> [Game Database]
-
-' Save/Load connections to systems
-[Save/Load System] ..> [Character Controller] : persists
-[Save/Load System] ..> [Inventory Manager] : persists
-[Save/Load System] ..> [Pet System] : persists
-[Save/Load System] ..> [Metabolism System] : persists
+' Data persistence
+[Save/Load System] --> "Game Data"
+[Inventory Manager] --> "Game Data"
 
 @enduml
 ```
