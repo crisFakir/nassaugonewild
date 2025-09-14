@@ -47,17 +47,15 @@ Antes de detalhar a solução, apresenta-se uma análise quantitativa que fundam
 
 | ID | Requisito | Descrição | Prioridade |
 |----|-----------|-----------|------------|
-| **RF01** | **Menu Inicial** | O sistema deve apresentar um menu principal com opções de Novo Jogo, Carregar Jogo, Configurações e Sair. Deve incluir animações de fundo temáticas e música ambiente. | Alta |
-| **RF02** | **Sistema de Personagem** | Criação e customização de personagem com aparência personalizável. Sistema de metabolismo incluindo fome (diminui 1pt/10min), sede (diminui 2pt/10min), saúde (0-100HP) e stamina (regenera 5pt/seg em repouso). Árvore de habilidades com 3 ramos principais. | Alta |
-| **RF03** | **Sistema de Combate** | Combate corpo a corpo com combos (até 3 golpes), bloqueio e esquiva. Armas brancas (espadas, facas) com durabilidade. Armas de fogo históricas (pistolas, mosquetes) com munição limitada. Combate naval com canhões e abordagem. | Alta |
-| **RF04** | **Mundo Aberto** | Mundo explorável de aproximadamente 10km² inicial, com pelo menos 3 ilhas principais, cidades portuárias e áreas selvagens. Transições sem loading screens entre áreas. | Alta |
-| **RF05** | **Sistema de Inventário** | Inventário com grid de 30 slots iniciais, expansível até 50. Categorização automática por tipo (armas, consumíveis, materiais, tesouros). Sistema de peso máximo (100kg base). | Alta |
-| **RF06** | **Sistema de Crafting** | Criação de 20+ tipos de items diferentes. Sistema de receitas desbloqueáveis. Melhorias de equipamentos em 3 níveis. Construção modular de bases com pelo menos 15 peças diferentes. | Média |
-| **RF07** | **Sistema de Navegação** | Navegação marítima com física realista de ondas e vento. Controlo de velas, leme e âncora. Exploração terrestre a pé, possibilidade futura de montarias. Mapa interativo com marcadores. | Alta |
-| **RF08** | **Sistema de Pets** | Captura de pelo menos 5 tipos diferentes de companheiros. Sistema de comandos básicos (seguir, atacar, defender, buscar). Evolução através de experiência com 3 níveis de habilidade. | Baixa |
-| **RF09** | **Sistema de Economia** | 4 tipos de moeda (ouro, prata, bronze, joias). 5 tipos de estabelecimentos (loja de armas, taverna, mercado, penhor, estaleiro). Sistema de trabalhos temporários para ganhar moeda. | Média |
-| **RF10** | **Sistema Sobrenatural** | Maldições com efeitos temporários (3-5 min). 3 tipos de criaturas míticas. 10 poções diferentes com efeitos variados. Sistema de amuletos com buffs passivos. | Baixa |
-| **RF11** | **Sistema Social** | Gauge de relacionamento com 10 níveis (-5 a +5). 8 tipos de interações (conversar, cumprimentar, intimidar, subornar, etc.). Sistema de reputação global afetando preços e missões disponíveis. | Média |
+| **RF01** | **Menu Inicial** | O sistema deve apresentar um menu principal com opções de Novo Jogo, Carregar Jogo e Sair. Interface intuitiva com feedback visual. | Alta |
+| **RF02** | **Sistema de Personagem** | Movimentos fluidos do personagem, criação e customização básica. Sistema de metabolismo incluindo fome, sede, saúde (0-100HP) e stamina com regeneração. | Alta |
+| **RF03** | **Sistema de Combate** | Combate corpo a corpo (punhos, pontapés, espadas e facas). Combate à distância com armas de fogo históricas. Combate naval com mecânicas básicas. | Alta |
+| **RF04** | **Mundo Aberto** | Mundo explorável com áreas diversificadas, incluindo ilhas e ambientes marítimos. Transições fluidas entre áreas. | Alta |
+| **RF05** | **Sistema de Inventário** | Coleção e gestão de items. Inventário com capacidade de armazenar vários tipos de items com categorização básica. | Alta |
+| **RF06** | **Sistema de Crafting** | Criação de items básicos, melhorias de equipamentos e sistema de construção simplificado. | Média |
+| **RF07** | **Sistema de Navegação** | Navegação marítima com física da água realista. Exploração terrestre a pé com movimentos naturais. | Alta |
+| **RF08** | **Sistema de Pets** | Captura e treino de companheiros. Comandos básicos: atacar, defender e caçar. | Baixa |
+| **RF09** | **Sistema de Save/Load** | Garantia de persistência dos dados do jogo, permitindo guardar e carregar progresso de forma confiável. | Alta |
 
 ### 3.2.2 Requisitos Não Funcionais
 
@@ -81,32 +79,33 @@ A arquitetura em 4 camadas foi escolhida para responder diretamente aos requisit
 
 | Camada | Requisitos Atendidos | Justificação |
 |--------|---------------------|--------------|
-| **Presentation Layer** | RF01 (Menu), RF05 (UI Inventário), RF11 (UI Social) | Separação clara entre lógica e apresentação permite iteração rápida com Blueprints (RNF04) |
-| **Game Logic Layer** | RF02-RF11 (todos os sistemas de gameplay) | Modularização permite desenvolvimento paralelo e testes independentes de cada sistema |
-| **Core Services** | RF02 (Save/Load), RNF03 (C++ Performance) | Serviços centralizados em C++ garantem performance e consistência |
-| **Data Layer** | RNF05 (Git/LFS), RF09 (Economia) | Abstração de dados facilita versionamento e gestão de transações |
+| **Presentation Layer** | RF01 (Menu), RF05 (UI Inventário), RF06 (UI Crafting) | Separação clara entre lógica e apresentação permite iteração rápida com Blueprints (RNF04) |
+| **Game Logic Layer** | RF02-RF08 (todos os sistemas de gameplay) | Modularização permite desenvolvimento paralelo e testes independentes de cada sistema |
+| **Core Services** | RF09 (Save/Load), RF05 (Inventário), RNF03 (C++ Performance) | Serviços centralizados em C++ garantem performance e persistência confiável |
+| **Data Layer** | RNF05 (Git/LFS), RF09 (Persistência) | Abstração de dados facilita versionamento e garantia de integridade |
 
 Esta arquitetura garante:
 - **RF04 (Mundo Aberto)**: Streaming eficiente através da separação de camadas
+- **RF09 (Save/Load)**: Sistema robusto de persistência em camada dedicada
 - **RNF01 (Unreal Engine)**: Aproveitamento total das capacidades do motor
-- **RNF03 (C++)**: Sistemas críticos otimizados para máxima performance
 
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                   Presentation Layer                     │
 │  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐      │
-│  │   HUD   │ │  Menus  │ │   UI    │ │ Effects │      │
+│  │   HUD   │ │  Menu   │ │Inventory│ │Crafting │      │
+│  │         │ │ Initial │ │   UI    │ │   UI    │      │
 │  └─────────┘ └─────────┘ └─────────┘ └─────────┘      │
 └─────────────────────────────────────────────────────────┘
                             ↕
 ┌─────────────────────────────────────────────────────────┐
 │                    Game Logic Layer                      │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
-│  │   Character  │ │    Combat    │ │   Economy    │   │
-│  │   Controller │ │    System    │ │   Manager    │   │
+│  │   Character  │ │    Combat    │ │  Metabolism  │   │
+│  │   Controller │ │    System    │ │    System    │   │
 │  └──────────────┘ └──────────────┘ └──────────────┘   │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
-│  │  Inventory   │ │   Crafting   │ │     Pet      │   │
+│  │  Navigation  │ │   Crafting   │ │     Pet      │   │
 │  │    System    │ │    System    │ │    System    │   │
 │  └──────────────┘ └──────────────┘ └──────────────┘   │
 └─────────────────────────────────────────────────────────┘
@@ -115,15 +114,18 @@ Esta arquitetura garante:
 │                     Core Services                        │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
 │  │  Save/Load   │ │   Physics    │ │      AI      │   │
-│  │   Manager    │ │    Engine    │ │  Framework   │   │
+│  │    System    │ │    Engine    │ │  Framework   │   │
 │  └──────────────┘ └──────────────┘ └──────────────┘   │
+│  ┌──────────────────────────────────────────────────┐   │
+│  │            Inventory Manager                     │   │
+│  └──────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────┘
                             ↕
 ┌─────────────────────────────────────────────────────────┐
 │                      Data Layer                          │
 │  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐   │
-│  │   Game DB    │ │    Config    │ │    Assets    │   │
-│  │              │ │    Files     │ │   Manager    │   │
+│  │   Game DB    │ │  Save Files  │ │    Asset     │   │
+│  │              │ │              │ │   Manager    │   │
 │  └──────────────┘ └──────────────┘ └──────────────┘   │
 └─────────────────────────────────────────────────────────┘
 ```
@@ -315,8 +317,8 @@ Com base nos diagramas apresentados, o sistema Nassau Gone Wild opera segundo a 
 
 4. **Sistemas Concorrentes** (Diagrama de Domínio)
    - Metabolismo atualiza a cada frame (RF02)
-   - Economia processa transações em tempo real (RF09)
-   - Sistema social rastreia interações continuamente (RF11)
+   - Save/Load persiste estados periodicamente (RF09)
+   - Sistema de navegação processa física continuamente (RF07)
 
 ### 3.3.5 Modelo de Dados
 
@@ -331,7 +333,7 @@ A escolha do modelo híbrido justifica-se pela análise dos requisitos e diagram
 
 | Tipo de Dados | Artefactos Relacionados | Justificação |
 |---------------|------------------------|--------------|
-| **SQLite (Estruturado)** | Diagrama de Domínio (Player, Character, Inventory) | RF05 exige queries complexas para inventário; RF09 requer transações ACID para economia |
+| **SQLite (Estruturado)** | Diagrama de Domínio (Player, Character, Inventory) | RF05 exige queries complexas para inventário; RF09 requer persistência confiável |
 | **Serialização Binária** | Diagrama de Classes (ANassauCharacter, UMetabolismSystem) | RF02 necessita saves rápidos de estados complexos; RNF01 (UE) suporta serialização nativa |
 | **Estruturas em Memória** | Diagrama de Sequência (Combat Flow) | RF03 requer acesso instantâneo para combate; RNF03 (C++) permite gestão eficiente |
 
@@ -357,9 +359,9 @@ World (Procedural + Cache)
 
 Esta arquitetura de dados garante:
 - **Performance** (RNF03): Dados críticos em memória com C++
-- **Persistência** (RF01): Estados salvos de forma robusta
+- **Persistência** (RF09): Sistema save/load robusto e confiável
 - **Versionamento** (RNF05): Git LFS para dados binários grandes
-- **Consistência** (RF09): Transações económicas ACID-compliant
+- **Integridade** (RF05): Gestão consistente do inventário
 
 ### 3.3.6 Diagrama de Casos de Uso
 
@@ -598,42 +600,62 @@ skinparam component {
 
 package "Nassau Gone Wild" {
   
-  package "Presentation" {
+  package "Presentation Layer" {
     component [Main Menu] <<UI>>
     component [HUD] <<UI>>
     component [Inventory UI] <<UI>>
     component [Crafting UI] <<UI>>
   }
   
-  package "Game Logic" {
-    component [Character Controller] <<Core>>
+  package "Game Logic Layer" {
+    component [Character Controller] <<Gameplay>>
     component [Combat System] <<Gameplay>>
     component [Metabolism System] <<Gameplay>>
     component [Crafting System] <<Gameplay>>
     component [Pet System] <<Gameplay>>
+    component [Navigation System] <<Gameplay>>
   }
   
   package "Core Services" {
-    component [Save/Load] <<Core>>
-    component [Physics] <<Core>>
+    component [Inventory Manager] <<Core>>
+    component [Save/Load System] <<Core>>
+    component [Physics Engine] <<Core>>
     component [AI Framework] <<Core>>
   }
   
-  package "Data" {
+  package "Data Layer" {
     component [Game Database] <<Data>>
     component [Asset Manager] <<Data>>
     database "Save Files"
   }
 }
 
+' UI Connections
+[Main Menu] --> [Save/Load System]
 [HUD] --> [Character Controller]
-[Inventory UI] --> [Character Controller]
+[HUD] --> [Metabolism System]
+[Inventory UI] --> [Inventory Manager]
 [Crafting UI] --> [Crafting System]
+
+' Game Logic Connections
 [Character Controller] --> [Combat System]
 [Character Controller] --> [Metabolism System]
+[Character Controller] --> [Physics Engine]
+[Navigation System] --> [Physics Engine]
 [Pet System] --> [AI Framework]
-[Save/Load] --> "Save Files"
-[Crafting System] --> [Asset Manager]
+[Crafting System] --> [Inventory Manager]
+
+' Core Services to Data
+[Save/Load System] --> "Save Files"
+[Save/Load System] --> [Game Database]
+[Inventory Manager] --> [Game Database]
+[Asset Manager] --> [Game Database]
+
+' Save/Load connections to systems
+[Save/Load System] ..> [Character Controller] : persists
+[Save/Load System] ..> [Inventory Manager] : persists
+[Save/Load System] ..> [Pet System] : persists
+[Save/Load System] ..> [Metabolism System] : persists
 
 @enduml
 ```
