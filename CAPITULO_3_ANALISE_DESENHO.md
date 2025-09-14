@@ -357,7 +357,9 @@ Esta arquitetura de dados garante:
 - **Versionamento** (RNF05): Git LFS para dados binários grandes
 - **Integridade** (RF05): Gestão consistente do inventário
 
-### 3.3.6 Diagrama de Casos de Uso
+### 3.3.6 Diagramas de Casos de Uso
+
+#### 3.3.6.1 UC Menu e Sistema de Personagem (RF01, RF02)
 
 ```plantuml
 @startuml
@@ -367,43 +369,272 @@ skinparam shadowing false
 actor "Jogador" as player
 actor "Sistema" as system
 
-rectangle "Nassau Gone Wild" {
-  usecase "Criar Personagem" as UC1
-  usecase "Explorar Mundo" as UC2
-  usecase "Combater" as UC3
-  usecase "Navegar" as UC4
-  usecase "Interagir com NPCs" as UC5
-  usecase "Craftar Items" as UC6
-  usecase "Gerir Inventário" as UC7
-  usecase "Comandar Pet" as UC8
-  usecase "Comerciar" as UC9
-  usecase "Construir Base" as UC10
-  usecase "Guardar Progresso" as UC11
-  usecase "Cozinhar" as UC12
-  usecase "Gerir Tripulação" as UC13
+rectangle "Menu e Personagem" {
+  usecase "Iniciar Jogo" as UC1_1
+  usecase "Novo Jogo" as UC1_2
+  usecase "Carregar Jogo" as UC1_3
+  usecase "Sair do Jogo" as UC1_4
+  usecase "Criar Personagem" as UC2_1
+  usecase "Personalizar Aparência" as UC2_2
+  usecase "Definir Nome" as UC2_3
+  usecase "Movimentar Personagem" as UC2_4
+  usecase "Correr/Sprint" as UC2_5
+  usecase "Saltar" as UC2_6
+  usecase "Nadar" as UC2_7
 }
 
-player --> UC1
-player --> UC2
-player --> UC3
-player --> UC4
-player --> UC5
-player --> UC6
-player --> UC7
-player --> UC8
-player --> UC9
-player --> UC10
-player --> UC11
-player --> UC12
-player --> UC13
+player --> UC1_1
+UC1_1 ..> UC1_2 : <<extend>>
+UC1_1 ..> UC1_3 : <<extend>>
+UC1_1 ..> UC1_4 : <<extend>>
 
-UC3 ..> UC2 : <<include>>
-UC4 ..> UC13 : <<extend>>
-UC6 ..> UC7 : <<include>>
-UC12 ..> UC6 : <<extend>>
-UC9 ..> UC5 : <<include>>
+UC1_2 --> UC2_1
+UC2_1 ..> UC2_2 : <<include>>
+UC2_1 ..> UC2_3 : <<include>>
 
-system --> UC11
+UC1_3 --> system : valida save
+
+player --> UC2_4
+UC2_4 ..> UC2_5 : <<extend>>
+UC2_4 ..> UC2_6 : <<extend>>
+UC2_4 ..> UC2_7 : <<extend>>
+
+@enduml
+```
+
+#### 3.3.6.2 UC Sistema de Combate (RF03)
+
+```plantuml
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jogador" as player
+actor "Inimigo" as enemy
+
+rectangle "Sistema de Combate" {
+  usecase "Iniciar Combate" as UC3_1
+  usecase "Atacar Corpo a Corpo" as UC3_2
+  usecase "Usar Punhos" as UC3_3
+  usecase "Usar Espada" as UC3_4
+  usecase "Usar Faca" as UC3_5
+  usecase "Atacar à Distância" as UC3_6
+  usecase "Usar Pistola" as UC3_7
+  usecase "Usar Mosquete" as UC3_8
+  usecase "Bloquear" as UC3_9
+  usecase "Esquivar" as UC3_10
+  usecase "Combate Naval" as UC3_11
+  usecase "Disparar Canhões" as UC3_12
+  usecase "Abordar Navio" as UC3_13
+}
+
+player --> UC3_1
+UC3_1 --> UC3_2
+UC3_1 --> UC3_6
+
+UC3_2 ..> UC3_3 : <<extend>>
+UC3_2 ..> UC3_4 : <<extend>>
+UC3_2 ..> UC3_5 : <<extend>>
+
+UC3_6 ..> UC3_7 : <<extend>>
+UC3_6 ..> UC3_8 : <<extend>>
+
+player --> UC3_9
+player --> UC3_10
+
+player --> UC3_11
+UC3_11 ..> UC3_12 : <<include>>
+UC3_11 ..> UC3_13 : <<extend>>
+
+enemy --> UC3_1
+
+@enduml
+```
+
+#### 3.3.6.3 UC Inventário e Crafting (RF05, RF06)
+
+```plantuml
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jogador" as player
+actor "Sistema" as system
+
+rectangle "Inventário e Crafting" {
+  usecase "Abrir Inventário" as UC5_1
+  usecase "Recolher Item" as UC5_2
+  usecase "Equipar Item" as UC5_3
+  usecase "Largar Item" as UC5_4
+  usecase "Organizar Items" as UC5_5
+  usecase "Verificar Peso" as UC5_6
+  
+  usecase "Abrir Menu Craft" as UC6_1
+  usecase "Selecionar Receita" as UC6_2
+  usecase "Verificar Materiais" as UC6_3
+  usecase "Craftar Item" as UC6_4
+  usecase "Melhorar Equipamento" as UC6_5
+  usecase "Construir Estrutura" as UC6_6
+}
+
+player --> UC5_1
+player --> UC5_2
+UC5_2 --> system : verifica espaço
+
+UC5_1 ..> UC5_3 : <<extend>>
+UC5_1 ..> UC5_4 : <<extend>>
+UC5_1 ..> UC5_5 : <<extend>>
+UC5_1 --> UC5_6
+
+player --> UC6_1
+UC6_1 --> UC6_2
+UC6_2 --> UC6_3
+UC6_3 --> system : valida recursos
+UC6_2 ..> UC6_4 : <<extend>>
+UC6_2 ..> UC6_5 : <<extend>>
+UC6_2 ..> UC6_6 : <<extend>>
+
+UC6_4 ..> UC5_1 : <<include>>
+
+@enduml
+```
+
+#### 3.3.6.4 UC Navegação e Exploração (RF04, RF07)
+
+```plantuml
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jogador" as player
+actor "Sistema" as system
+
+rectangle "Navegação e Exploração" {
+  usecase "Explorar Mundo" as UC4_1
+  usecase "Explorar Ilha" as UC4_2
+  usecase "Descobrir Locais" as UC4_3
+  usecase "Abrir Mapa" as UC4_4
+  usecase "Marcar Localização" as UC4_5
+  
+  usecase "Navegar Navio" as UC7_1
+  usecase "Içar Velas" as UC7_2
+  usecase "Virar Leme" as UC7_3
+  usecase "Largar Âncora" as UC7_4
+  usecase "Subir ao Mastro" as UC7_5
+  usecase "Explorar Submarino" as UC7_6
+}
+
+player --> UC4_1
+UC4_1 ..> UC4_2 : <<extend>>
+UC4_1 ..> UC4_3 : <<extend>>
+
+player --> UC4_4
+UC4_4 ..> UC4_5 : <<extend>>
+
+player --> UC7_1
+UC7_1 ..> UC7_2 : <<include>>
+UC7_1 ..> UC7_3 : <<include>>
+UC7_1 ..> UC7_4 : <<extend>>
+UC7_1 ..> UC7_5 : <<extend>>
+UC7_1 ..> UC7_6 : <<extend>>
+
+system --> UC4_3 : gera eventos
+
+@enduml
+```
+
+#### 3.3.6.5 UC Sistema de Pets (RF08)
+
+```plantuml
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jogador" as player
+actor "Pet" as pet
+
+rectangle "Sistema de Pets" {
+  usecase "Capturar Pet" as UC8_1
+  usecase "Domesticar Pet" as UC8_2
+  usecase "Nomear Pet" as UC8_3
+  usecase "Comandar Pet" as UC8_4
+  usecase "Ordenar Atacar" as UC8_5
+  usecase "Ordenar Defender" as UC8_6
+  usecase "Ordenar Caçar" as UC8_7
+  usecase "Ordenar Seguir" as UC8_8
+  usecase "Treinar Pet" as UC8_9
+  usecase "Alimentar Pet" as UC8_10
+  usecase "Verificar Stats" as UC8_11
+}
+
+player --> UC8_1
+UC8_1 --> UC8_2
+UC8_2 ..> UC8_3 : <<include>>
+
+player --> UC8_4
+UC8_4 ..> UC8_5 : <<extend>>
+UC8_4 ..> UC8_6 : <<extend>>
+UC8_4 ..> UC8_7 : <<extend>>
+UC8_4 ..> UC8_8 : <<extend>>
+
+player --> UC8_9
+player --> UC8_10
+player --> UC8_11
+
+pet --> UC8_5 : executa
+pet --> UC8_6 : executa
+pet --> UC8_7 : executa
+
+@enduml
+```
+
+#### 3.3.6.6 UC Sistema Save/Load e Metabolismo (RF09, RF02)
+
+```plantuml
+@startuml
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Jogador" as player
+actor "Sistema" as system
+
+rectangle "Save/Load e Metabolismo" {
+  usecase "Guardar Jogo" as UC9_1
+  usecase "Save Manual" as UC9_2
+  usecase "Save Automático" as UC9_3
+  usecase "Carregar Save" as UC9_4
+  usecase "Eliminar Save" as UC9_5
+  
+  usecase "Monitorar Metabolismo" as UC2_8
+  usecase "Comer" as UC2_9
+  usecase "Beber" as UC2_10
+  usecase "Descansar" as UC2_11
+  usecase "Verificar Stats" as UC2_12
+  usecase "Regenerar Stamina" as UC2_13
+  usecase "Curar-se" as UC2_14
+}
+
+player --> UC9_1
+UC9_1 ..> UC9_2 : <<extend>>
+system --> UC9_3
+
+player --> UC9_4
+player --> UC9_5
+
+system --> UC2_8
+UC2_8 --> UC2_12
+
+player --> UC2_9
+player --> UC2_10
+player --> UC2_11
+
+UC2_11 --> UC2_13
+UC2_9 --> system : atualiza fome
+UC2_10 --> system : atualiza sede
+UC2_11 --> system : regenera saúde
+
+player --> UC2_14
+
 @enduml
 ```
 
@@ -601,6 +832,7 @@ package "Nassau Gone Wild" {
   
   package "Game Logic Layer" {
     component [Character System] <<Gameplay>>
+    component [Metabolism System] <<Gameplay>>
     component [Combat System] <<Gameplay>>
     component [Crafting System] <<Gameplay>>
     component [Pet System] <<Gameplay>>
@@ -620,8 +852,10 @@ package "Nassau Gone Wild" {
 ' Primary connections
 [Main Menu] --> [Save/Load System]
 [Game UI] --> [Character System]
+[Game UI] --> [Save/Load System]
 [Character System] --> [Combat System]
 [Character System] --> [Physics Engine]
+[Character System] --> [Metabolism System]
 [Crafting System] --> [Inventory Manager]
 [Pet System] --> [Character System]
 
