@@ -44,6 +44,27 @@
 **/PipInstall/
 
 # ============================================
+# UNREAL ENGINE - FICHEIROS DESNECESSÁRIOS
+# ============================================
+# Intermediate files (podem ser regenerados)
+**/Intermediate/Build/
+**/Intermediate/ProjectFiles/
+**/Intermediate/ReimportCache/
+**/Intermediate/ShaderAutogen/
+**/Intermediate/TargetInfo*.json
+
+# Binaries que podem ser regenerados
+**/Binaries/Win64/*.pdb
+**/Binaries/Win64/*.exp
+**/Binaries/Win64/*.lib
+**/Binaries/Win64/*.map
+
+# Saved files específicos desnecessários
+**/Saved/Screenshots/
+**/Saved/MovieRenders/
+**/Saved/Cooked/
+
+# ============================================
 # IDES E EDITORES
 # ============================================
 # Visual Studio
