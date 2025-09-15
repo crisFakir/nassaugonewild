@@ -2228,3 +2228,9 @@ LogConfig: Set CVar [[r.VRS.ContrastAdaptiveShading:1]]
 [2025.09.15-01.03.14:063][820]AssetCheck: /Game/ThirdPerson/Blueprints/BP_ThirdPersonGameMode Validating asset
 [2025.09.15-01.03.14:063][820]AssetCheck: /Game/ThirdPerson/Blueprints/Pirate Validating asset
 [2025.09.15-01.03.14:079][820]LogSourceControl: Display: Uncontrolled Changelist persistency file saved ../../../../../../repos/nassaugonewild/NassauGoneWild/Saved/SourceControl/UncontrolledChangelists.json
+[2025.09.15-01.04.19:050][237]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 4359.925781
+[2025.09.15-01.04.20:049][240]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2025.09.15-01.04.20:049][240]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 4360.592285, Update Interval: 340.295410
+[2025.09.15-01.10.48:399][405]LogEOSSDK: LogEOS: Updating Product SDK Config, Time: 4749.281738
+[2025.09.15-01.10.49:399][408]LogEOSSDK: LogEOS: SDK Config Product Update Request Completed - No Change
+[2025.09.15-01.10.49:399][408]LogEOSSDK: LogEOS: ScheduleNextSDKConfigDataUpdate - Time: 4749.948730, Update Interval: 306.749481
